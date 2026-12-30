@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wiki Opération Kandar</title>
+<meta name="description" content="Wiki officiel d'Opération Kandar — règlement, histoire et guide du serveur.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}
+:root{--bg:#0a0b0d;--bg2:#0f1114;--panel:#131619;--panel2:#171b1f;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--txt:#d3d7dc;--mut:#8b929c;--dim:#697079;--red:#d92b2b;--red2:#ff6b5e;--gold:#e2a13c;--blue:#4f8fdd;--mono:'IBM Plex Mono',ui-monospace,monospace;--cond:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:13.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.kw{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(900px 400px at 78% -10%,rgba(217,43,43,.13),transparent 60%),radial-gradient(700px 380px at 0% 0%,rgba(79,143,221,.08),transparent 60%),var(--bg)}
+.kw::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 70%)}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(9,10,12,.86);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.emblem{width:32px;height:32px;flex:none;filter:drop-shadow(0 0 10px rgba(217,43,43,.4))}
+.brandtxt{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+.brandtxt b{font-family:var(--cond);font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandtxt span{font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--red2)}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.btn{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:3px;color:var(--txt);transition:.16s;background:rgba(255,255,255,.02)}
+.btn:hover{border-color:var(--red);color:#fff;background:rgba(217,43,43,.14)}
+.btn.shop{border-color:rgba(226,161,60,.4);color:var(--gold)}
+.btn.shop:hover{background:rgba(226,161,60,.14);border-color:var(--gold);color:#fff}
+.searchbar{position:relative;z-index:3;padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(9,10,12,.6)}
+.sfield{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);border-radius:4px;padding:6px 9px;transition:.16s}
+.sfield:focus-within{border-color:rgba(217,43,43,.55);box-shadow:0 0 0 3px rgba(217,43,43,.09)}
+.sfield svg{width:12px;height:12px;color:var(--dim);flex:none}
+.sfield input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-family:var(--sans);font-size:12px;min-width:0}
+.sfield input::placeholder{color:var(--dim)}
+.sres{position:absolute;left:14px;right:14px;top:calc(100% - 4px);background:var(--panel);border:1px solid var(--line2);border-radius:5px;box-shadow:0 18px 40px rgba(0,0,0,.6);display:none;max-height:300px;overflow-y:auto;z-index:20}
+.sres.show{display:block}
+.sres a{display:flex;gap:8px;padding:8px 11px;text-decoration:none;color:var(--txt);font-size:12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.sres a:hover{background:rgba(217,43,43,.12);color:#fff}
+.sres .empty{padding:10px 12px;font-size:11.5px;color:var(--dim);font-family:var(--mono)}
+.shell{position:relative;z-index:2;display:grid;grid-template-columns:230px minmax(0,1fr);align-items:start;max-width:1180px;margin:0 auto}
+.side{border-right:1px solid var(--line);padding:10px 6px 40px;background:rgba(255,255,255,.012)}
+details.grp{margin:0 0 3px}
+details.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:5px;padding:6px 7px;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);font-weight:500;border-radius:3px}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";font-size:8px;color:var(--dim);transition:transform .16s}
+details.grp[open]>summary::before{transform:rotate(90deg);color:var(--red)}
+details.grp>summary:hover{background:rgba(255,255,255,.04);color:#fff}
+.navlink{display:flex;gap:6px;align-items:flex-start;padding:5px 7px;border-radius:3px;font-size:11.5px;color:var(--mut);text-decoration:none;line-height:1.35;transition:.12s}
+.navlink:hover{background:rgba(255,255,255,.045);color:#fff}
+.navlink .ic{font-size:10px;line-height:1.5;flex:none;opacity:.85}
+.navlink.on{background:rgba(217,43,43,.14);color:#ff8377;font-weight:600;box-shadow:inset 2px 0 0 var(--red)}
+.sub{margin-left:5px;padding-left:3px;border-left:1px solid rgba(255,255,255,.06)}
+.sidefoot{margin-top:14px;padding:8px 7px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;line-height:1.7}
+main{padding:16px 18px 60px;min-width:0}
+.crumb{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.crumb a{color:var(--red2);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb .sep{opacity:.4;margin:0 4px}
+h1{font-family:var(--cond);font-size:27px;line-height:1.08;letter-spacing:.015em;text-transform:uppercase;color:#fff;margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+h1 .em{font-size:19px;flex:none}
+.rule{height:2px;background:linear-gradient(90deg,var(--red),rgba(217,43,43,.05));margin:10px 0 16px;border-radius:2px}
+h2{font-family:var(--cond);font-size:16.5px;letter-spacing:.05em;text-transform:uppercase;color:#fff;margin:22px 0 8px;padding-left:9px;border-left:3px solid var(--red);line-height:1.2}
+h3{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
+p{margin:0 0 10px}
+strong{color:#fff;font-weight:600}
+a{color:var(--red2)}
+ul,ol{margin:0 0 11px;padding-left:16px}
+li{margin:0 0 4px}
+ul li::marker{color:var(--red)}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.callout{border-left:3px solid var(--gold);background:rgba(226,161,60,.07);padding:10px 12px;border-radius:3px;margin:0 0 12px;font-size:12.5px}
+.callout.red{border-color:var(--red);background:rgba(217,43,43,.08)}
+.callout b{color:var(--gold)}
+.callout.red b{color:var(--red2)}
+table{width:100%;border-collapse:collapse;margin:0 0 13px;font-size:11.5px}
+th,td{border:1px solid rgba(255,255,255,.13);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:rgba(255,255,255,.05);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.kbd{font-family:var(--mono);font-size:10px;padding:1px 5px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:3px;background:var(--panel2);color:#fff;white-space:nowrap}
+.t-red{color:var(--red2)}.t-gold{color:var(--gold)}.t-blue{color:var(--blue)}.t-grey{color:var(--mut)}
+.muted{color:var(--mut);font-size:12px}
+.meta{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:22px;padding-top:10px;border-top:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:5px;margin:0 0 18px;background:linear-gradient(160deg,#161b20 0%,#0d1013 55%,#1a0d0d 100%);padding:26px 20px 22px}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(217,43,43,.07) 22px 23px)}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-50px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(217,43,43,.3),transparent 68%)}
+.hero>*{position:relative;z-index:1}
+.hero .kick{font-family:var(--mono);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--red2);margin-bottom:8px}
+.hero h2{font-family:var(--cond);font-size:34px;letter-spacing:.03em;border:0;padding:0;margin:0 0 8px;line-height:.98}
+.hero h2 span{display:block;color:var(--red);text-shadow:0 0 26px rgba(217,43,43,.5)}
+.hero p{font-size:12px;color:var(--mut);margin:0;max-width:330px}
+.hero .stats{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.hero .stats div{font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.hero .stats b{display:block;font-family:var(--cond);font-size:18px;color:#fff;letter-spacing:.04em}
+.factions{display:grid;gap:8px;margin:0 0 14px}
+.fc{display:block;text-decoration:none;border:1px solid var(--line);border-left:3px solid var(--c,var(--red));background:var(--panel);border-radius:4px;padding:10px 12px;transition:.16s}
+.fc:hover{background:var(--panel2);border-color:var(--line2);border-left-color:var(--c);transform:translateX(2px)}
+.fc .top{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.fc .top b{font-family:var(--cond);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.fc p{margin:0;font-size:11.5px;color:var(--mut);line-height:1.5}
+.fc .go{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-top:6px;display:block}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+.pager a{border:1px solid var(--line);border-radius:4px;padding:8px 10px;text-decoration:none;transition:.15s;min-width:0}
+.pager a:hover{border-color:var(--red);background:rgba(217,43,43,.08)}
+.pager span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+.pager b{font-size:11.5px;color:var(--txt);font-weight:500}
+.pager .nx{text-align:right}
+.pager .ph{visibility:hidden}
+.empty-note{border:1px dashed var(--line2);border-radius:4px;padding:18px;text-align:center;color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em}
+@media(max-width:760px){
+ .shell{grid-template-columns:1fr}
+ .side{border-right:0;border-bottom:1px solid var(--line);padding-bottom:14px}
+ h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<div class="kw">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="emblem" viewBox="0 0 48 48" fill="none">
+        <path d="M24 2 44 9v17c0 11-8.5 18-20 20C12.5 44 4 37 4 26V9L24 2Z" stroke="#d92b2b" stroke-width="1.6" fill="rgba(217,43,43,.09)"/>
+        <path d="M24 8 39 13v13c0 8-6 13.4-15 15.2C15 39.4 9 34 9 26V13L24 8Z" stroke="rgba(255,255,255,.2)" stroke-width=".9"/>
+        <path d="M24 14v18M17 24l7 6 7-6" stroke="#e2a13c" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="24" cy="33" r="1.9" fill="#d92b2b"/>
+      </svg>
+      <div class="brandtxt"><b>Opération Kandar</b><span>Wiki officiel</span></div>
+    </div>
+    <div class="tools">
+      <a class="btn" href="#" >Discord</a>
+      <a class="btn shop" href="#">Boutique</a>
+    </div>
+  </div>
+  <div class="searchbar">
+    <div class="sfield">
+      <svg viewBox="0 0 512 512" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+      <input id="q" type="text" placeholder="Rechercher dans le wiki…" autocomplete="off" oninput="search(this.value)">
+    </div>
+    <div class="sres" id="sres"></div>
+  </div>
+  <div class="shell">
+    <aside class="side" id="side"></aside>
+    <main id="main"></main>
+  </div>
+</div>
+<script>
+const NAV=[
+ {t:"Règlement d'OPS V3",items:[
+   {r:"",i:"👏",t:"Bienvenue"},
+   {r:"histoire",i:"🌍",t:"l'Histoire",kids:[
+     {r:"histoire/operation-kandar",i:"🌑",t:"Opération Kandar"},
+     {r:"histoire/histoire-des-armees",i:"🌕",t:"Histoire des Armées"}]},
+   {r:"hrp",i:"📕",t:"Règlement HRP",kids:[
+     {r:"hrp/reglement",i:"📖",t:"Règlement HRP"},
+     {r:"hrp/ticket",i:"🎟️",t:"Règlement Ticket"},
+     {r:"hrp/sanctions",i:"⚠️",t:"Sanctions"},
+     {r:"hrp/discord",i:"👾",t:"Discord"},
+     {r:"hrp/dossiers",i:"📚",t:"Dossier RP"}]},
+   {r:"rp",i:"📙",t:"Règlement RP",kids:[
+     {r:"rp/lexique",i:"📒",t:"Lexique RP"},
+     {r:"rp/notions",i:"⌨️",t:"Notions de base du RP"},
+     {r:"rp/regles",i:"🖱️",t:"Règles basiques"}]},
+   {r:"armees",i:"💻",t:"Règlement des Armées",kids:[
+     {r:"armees/principal",i:"📗",t:"Règlement Principal"},
+     {r:"armees/regiments",i:"📕",t:"Règlement Régiments"},
+     {r:"armees/specialites",i:"📘",t:"Règlement Spécialités"}]}
+ ]},
+ {t:"Guide OPS",items:[
+   {r:"guide/se-connecter",i:"⚙️",t:"Se connecter"},
+   {r:"guide/debuter",i:"🚹",t:"Débuter en tant que nouveau joueur",kids:[
+     {r:"guide/jeton",i:"🪙",t:"Jeton Boutique"},
+     {r:"guide/faction",i:"🔎",t:"Comment rejoindre une faction ?"},
+     {r:"guide/touches",i:"⌨️",t:"Touches InGame"},
+     {r:"guide/report",i:"🆘",t:"Faire un report en jeu"},
+     {r:"guide/capture",i:"🏳️",t:"Points de capture"},
+     {r:"guide/safes",i:"🔐",t:"Zones Safes"},
+     {r:"guide/pillard",i:"🏴‍☠️",t:"Pilliard",kids:[
+       {r:"guide/catalogue",i:"📜",t:"Catalogue Pillard"},
+       {r:"guide/vente-1",i:"📜",t:"Lieu de vente #1"},
+       {r:"guide/vente-2",i:"📜",t:"Lieu de vente #2"},
+       {r:"guide/vente-3",i:"📜",t:"Lieu de vente #3"}]}]},
+   {r:"guide/boutique",i:"💗",t:"Boutique",kids:[
+     {r:"guide/pulsions",i:"🛒",t:"Comment acheter des Pulsions ?"},
+     {r:"guide/vip",i:"💎",t:"Infos VIP"},
+     {r:"guide/historique",i:"📋",t:"Historique d'achat"},
+     {r:"guide/remboursement",i:"💸",t:"Remboursement"},
+     {r:"guide/vip-non-recu",i:"💎",t:"VIP non reçu"},
+     {r:"guide/pulsions-non-recu",i:"💲",t:"Pulsions non reçu"}]},
+   {r:"guide/bugs",i:"🆘",t:"Résolution de bugs",kids:[
+     {r:"guide/fichiers-gta",i:"⚙️",t:"Vérifier ses fichiers GTA"},
+     {r:"guide/cache",i:"⚙️",t:"Vider son cache FiveM"},
+     {r:"guide/vocal",i:"🔊",t:"Problème de chat vocal"},
+     {r:"guide/fps",i:"🦕",t:"Problème de FPS/Map"}]}
+ ]}
+];
+const P={};
+P[""]={t:"Bienvenue",e:"👏",c:[],b:`
+<div class="hero">
+  <div class="kick">Théâtre d'opérations · Archipel de Kandar</div>
+  <h2>OPÉRATION<span>KANDAR</span></h2>
+  <p>Une île. Trois puissances. Une ressource capable de changer l'ordre mondial.</p>
+  <div class="stats"><div><b>03</b>Factions</div><div><b>27</b>Territoires</div><div><b>∞</b>Fronts</div></div>
+</div>
+<p><strong>Opération Kandar</strong> plonge les joueurs dans une simulation militaire située au cœur d'un archipel tropical fictif, où la chaleur étouffante et l'humidité permanente mettent les soldats autant à l'épreuve que leurs ennemis.</p>
+<p>Dans ce monde bouleversé par une pénurie mondiale d'énergie, ces terres luxuriantes deviennent un carrefour stratégique convoité : nations rivales, grandes compagnies et factions locales s'y affrontent pour le contrôle de gisements énergétiques et de ressources rares.</p>
+<p>Au milieu des intrigues diplomatiques, des opérations clandestines et d'un environnement naturel impitoyable, chaque force en présence tente d'imposer sa vision et d'assurer sa survie dans un théâtre d'opérations aussi splendide que périlleux.</p>
+<hr>
+<p>Sur <strong>Opération Kandar</strong>, vous aurez l'opportunité d'incarner l'une des forces présentes sur le terrain :</p>
+<div class="factions">
+  <a class="fc" href="#guide/faction" style="--c:#4f8fdd"><div class="top"><span>⚡</span><b>Zancudo Division</b></div><p>Un contingent expédié pour sécuriser ses zones d'influence, défendre ses intérêts économiques et maintenir en place un gouvernement allié.</p><span class="go">Fiche faction →</span></a>
+  <a class="fc" href="#guide/faction" style="--c:#d92b2b"><div class="top"><span>🪖</span><b>La Résistance</b></div><p>Une alliance hétérogène de groupes locaux et de communautés traditionnelles, déterminée à protéger son territoire contre toute forme d'occupation étrangère.</p><span class="go">Fiche faction →</span></a>
+  <a class="fc" href="#guide/faction" style="--c:#e2a13c"><div class="top"><span>⚜️</span><b>Division Hexagonale</b></div><p>Déployée pour garantir son accès aux ressources stratégiques, elle se retrouve rapidement entraînée dans une confrontation ouverte face aux forces occidentales.</p><span class="go">Fiche faction →</span></a>
+</div>
+<hr>
+<p>Que vous choisissiez de prendre part aux affrontements intenses, de tisser des alliances décisives ou de tenter de survivre dans un cadre impitoyable,</p>
+<p>🌍 <strong>Opération Kandar</strong> propose une immersion totale au sein d'un champ de bataille fictif où chaque décision peut changer le cours des événements.</p>
+`};
+P["histoire"]={t:"l'Histoire",e:"🌍",c:["Règlement d'OPS V3"],b:`
+<p>Cette section retrace la découverte de l'île, l'arrivée des puissances étrangères et la naissance des trois forces qui se disputent aujourd'hui le contrôle de Kandar.</p>
+<div class="callout"><b>Deux dossiers classifiés</b><br>La chronologie complète de l'opération et l'histoire propre à chaque armée sont archivées ci-dessous.</div>
+<ul>
+  <li><a href="#histoire/operation-kandar">Opération Kandar</a> — la chronologie complète, de la découverte des réserves à la guerre de l'Or Noir.</li>
+  <li><a href="#histoire/histoire-des-armees">Histoire des Armées</a> — les origines de la Résistance, de la Zancudo Division et de la Division Hexagonale.</li>
+</ul>
+`};
+P["histoire/operation-kandar"]={t:"Opération Kandar",e:"🌑",c:["Règlement d'OPS V3","l'Histoire"],b:`
+<div class="callout red"><b>« Une île, trois puissances, une ressource capable de changer l'ordre mondial. »</b></div>
+<h2>I — La découverte de l'île</h2>
+<p>Pendant plusieurs décennies, l'île aujourd'hui connue sous le nom d'Opération Kandar n'était qu'un territoire isolé, difficile d'accès et quasiment absent des cartes militaires internationales. Située au cœur d'une zone maritime stratégique, l'île possédait pourtant une richesse considérable : d'importantes réserves de pétrole brut, accompagnées de gaz naturel, de minerais rares et de ressources sous-marines.</p>
+<p>Lorsque les premières études géologiques confirmèrent l'existence de ces réserves, l'information resta secrète. Mais le secret ne dura pas. Dans un monde déjà fragilisé par plusieurs crises énergétiques et géopolitiques, la découverte de Kandar provoqua rapidement l'intérêt des grandes puissances.</p>
+<p>Le pétrole de l'île représentait bien plus qu'une simple richesse. Il pouvait permettre à celui qui en contrôlerait l'exploitation de financer une puissance militaire considérable, de contrôler une partie des routes énergétiques régionales, d'influencer les marchés internationaux, d'assurer son indépendance énergétique et, surtout, d'imposer son influence sur l'île et les territoires voisins. L'île devint alors un enjeu international.</p>
+<h2>II — L'arrivée des puissances étrangères</h2>
+<p>Les premières forces à intervenir furent américaines. Sous prétexte de protéger les populations locales et de sécuriser les installations pétrolières, les États-Unis déployèrent plusieurs unités des Marines Corps et de l'US Army. Des bases furent construites. Des ports militaires apparurent. Les premières infrastructures pétrolières furent sécurisées.</p>
+<p>Officiellement, la mission américaine consistait à empêcher qu'une puissance étrangère ne s'empare des ressources de l'île. Officieusement, Washington souhaitait surtout empêcher ses adversaires de prendre le contrôle du pétrole de Kandar. Mais la situation internationale se dégrada rapidement.</p>
+<p>À la suite de plusieurs conflits mondiaux, les États-Unis décidèrent de retirer leurs troupes officielles de l'île. Cependant, abandonner complètement Kandar était hors de question. Avant leur départ, les autorités américaines mirent donc en place une force indépendante, composée principalement d'anciens militaires américains et de soldats provenant d'unités alliées. Cette organisation prit le nom de <strong class="t-blue">ZANCUDO DIVISION</strong>.</p>
+<p>Une armée sans véritable drapeau national, mais bénéficiant de financements, d'équipements et de renseignements provenant indirectement des États-Unis. Sa véritable mission était claire : empêcher qu'une puissance hostile ne contrôle les ressources de Kandar.</p>
+<h2>III — L'arrivée française</h2>
+<p>La France, consciente de la présence américaine et souhaitant éviter qu'une seule puissance ne contrôle les ressources énergétiques de Kandar, dépêcha également des forces sur le territoire. Contrairement aux Américains, elle ne souhaitait pas simplement sécuriser l'île : elle voulait établir une présence durable.</p>
+<p>Une partie des forces françaises installées sur Kandar fut progressivement organisée autour d'une nouvelle structure militaire : <strong class="t-gold">LA DIVISION HEXAGONALE</strong>. Héritière des traditions militaires françaises, la DH développa rapidement une doctrine basée sur la discipline, la hiérarchie et la maîtrise du terrain.</p>
+<p>Au départ, Français et Américains coopérèrent. Les deux camps partageaient un objectif commun : éviter qu'une puissance étrangère ne s'empare de Kandar. Mais cette coopération ne dura pas. La question du pétrole devint progressivement le principal sujet de tension.</p>
+<p>Qui devait exploiter les réserves ? Qui devait contrôler les raffineries ? Qui devait gérer les ports ? Et surtout : qui devait décider de l'avenir de l'île ? Les négociations échouèrent. Les deux armées commencèrent à fortifier leurs positions. Les premiers affrontements éclatèrent. <strong>La guerre pour Kandar venait de commencer.</strong></p>
+<h2>IV — La naissance de la Résistance</h2>
+<p>Alors que les puissances étrangères se disputaient l'île, une troisième force commença à prendre forme. Une partie des militaires présents refusait que Kandar devienne simplement un territoire contrôlé par des puissances étrangères.</p>
+<p>Parmi eux se trouvait le Polkovnik Sokolov Nikola. Alors chef de l'armée locale, Sokolov s'opposa à plusieurs décisions du commandement qu'il considérait contraires à l'honneur militaire et à l'indépendance stratégique de l'île. Dans le plus grand secret, il entra en contact avec le Commandant Sagasta et plusieurs forces spéciales. Une organisation clandestine fut créée.</p>
+<p>Son objectif était simple : libérer Kandar de l'influence des puissances étrangères et rendre son avenir à ceux qui y vivent. Cette organisation prit rapidement le nom de <strong class="t-red">LA RÉSISTANCE</strong>.</p>
+<p>Dans la nuit du 23 mai 2024, une opération interne fut menée contre plusieurs officiers considérés comme compromis avec les puissances étrangères. Le commandement fut profondément bouleversé. La Résistance venait de naître.</p>
+<h2>V — La guerre des trois armées</h2>
+<p>À partir de ce moment, Kandar devint le théâtre d'une guerre à trois fronts. Pour la Zancudo Division, l'objectif était de maintenir l'ordre et d'empêcher une puissance hostile de contrôler l'île — mais le pétrole devait rester accessible aux intérêts américains. Pour la Division Hexagonale, Kandar représentait une occasion de renforcer la position française dans la région, et certains dirigeants en vinrent à considérer que la meilleure manière de garantir les intérêts français était de prendre directement le contrôle des infrastructures stratégiques.</p>
+<p>Pour la Résistance, la question était différente. Le pétrole ne devait appartenir ni aux Américains, ni aux Français. Il appartenait à Kandar. Les deux armées étrangères étaient donc des forces d'occupation.</p>
+<h2>VI — L'escalade</h2>
+<p>Les premières grandes batailles commencèrent autour des installations pétrolières. Les raffineries devinrent des forteresses. Les ports devinrent des zones militaires. Les routes reliant les différents champs pétrolifères furent constamment attaquées. Chaque camp chercha à contrôler les ressources nécessaires à son adversaire.</p>
+<p>La guerre ne se limitait désormais plus aux combats directs. Les trois armées commencèrent à utiliser des opérations de renseignement, des sabotages, des embuscades, des raids sur les bases ennemies, des prises d'otages, des opérations aériennes, des attaques navales et des opérations clandestines. Kandar entra dans une période connue sous le nom de <strong>la Guerre de l'Or Noir</strong>.</p>
+<h2>VII — L'île devient un champ de bataille</h2>
+<p>Avec le temps, aucune armée ne parvint réellement à éliminer les deux autres. La Zancudo Division contrôlait principalement certaines zones stratégiques et plusieurs infrastructures héritées de la présence américaine. La Division Hexagonale établit de puissants avant-postes et démontra sa capacité à frapper directement les territoires ennemis. La Résistance développa une importante capacité de guérilla et de renseignement.</p>
+<p>L'île fut progressivement divisée en zones d'influence. Mais aucune frontière n'était réellement stable. Une base pouvait être contrôlée par une armée un jour et tomber aux mains d'une autre quelques semaines plus tard. La guerre devint permanente.</p>
+<h2>VIII — L'ascension de Marquina</h2>
+<p>C'est dans cette période que Sergio Marquina prit progressivement le contrôle de la Division Hexagonale. Après avoir connu une période difficile et perdu une partie de ses anciens alliés, il revint sous l'appellation Phoénix. Colonel. Général de Brigade. Général de Division. Puis finalement : Maréchal de France.</p>
+<p>Sous son commandement, la DH entra dans l'une des périodes les plus puissantes de son histoire. Elle s'empara notamment d'un avant-poste de la Résistance et réussit à le conserver, puis mena une offensive majeure contre la base de Zancudo. Pendant plusieurs mois, la Division Hexagonale accumula les victoires et imposa progressivement son influence. Marquina devint l'un des hommes les plus puissants de l'île.</p>
+<h2>IX — La transformation de la Résistance</h2>
+<p>Face à la montée en puissance de la DH, la Résistance dut elle aussi évoluer. Le mouvement clandestin devint progressivement une véritable puissance militaire. Le Général Sagasta entreprit une restructuration complète : création d'une hiérarchie stable, nomination de nouveaux commandants, développement des unités spécialisées, renforcement du renseignement, amélioration de la logistique, création d'une véritable base opérationnelle.</p>
+<p>Après plusieurs crises internes et la capture temporaire de Sokolov, Sagasta fut finalement désigné Suprême Leader. La Résistance prit alors officiellement le nom de <strong class="t-red">1ʳᵉ EMPIRE RÉSISTANT</strong>. Elle n'était désormais plus une simple organisation clandestine : elle était devenue une puissance militaire capable de rivaliser avec les deux autres armées.</p>
+<h2>X — La véritable guerre pour le pétrole</h2>
+<p>Alors que les années passaient, les trois camps découvrirent progressivement que les réserves de Kandar étaient bien plus importantes que prévu. Des études secrètes révélèrent l'existence d'un immense réseau de pétrole souterrain s'étendant sous une grande partie de l'île. Mais quelque chose était encore plus inquiétant : les estimations initiales avaient été volontairement falsifiées.</p>
+<p>Le véritable volume de pétrole présent sous Kandar était suffisamment important pour alimenter plusieurs nations pendant des décennies. L'île n'était donc plus simplement un territoire stratégique : elle était devenue l'une des ressources énergétiques les plus importantes du monde. À partir de ce moment, aucune des trois armées ne pouvait se permettre de perdre.</p>
+<h2>XI — L'équilibre des trois puissances</h2>
+<table>
+  <tr><th>Faction</th><th>Objectif</th></tr>
+  <tr><td><strong class="t-blue">Zancudo Division</strong></td><td>Sécuriser l'île, protéger les populations et garantir l'accès aux ressources stratégiques. Toujours soutenue indirectement par certains intérêts américains.</td></tr>
+  <tr><td><strong class="t-gold">Division Hexagonale</strong></td><td>Maintenir une présence française permanente et contrôler une partie des infrastructures stratégiques. Devenue une force dominante sous l'influence de Marquina.</td></tr>
+  <tr><td><strong class="t-red">1ʳᵉ Empire Résistant</strong></td><td>Obtenir l'indépendance totale de Kandar et empêcher toute puissance étrangère de contrôler ses ressources. Considère l'île comme son territoire légitime.</td></tr>
+</table>
+<h2>XII — Opération Kandar</h2>
+<p>Aujourd'hui, aucun traité de paix durable n'existe. Les trois armées continuent de s'affronter pour le contrôle des champs pétrolifères, des raffineries, des ports, des avant-postes militaires, des bunkers stratégiques, des installations de renseignement et des territoires permettant de contrôler l'exploitation du pétrole.</p>
+<p>Chaque victoire permet de récupérer du territoire. Chaque territoire permet d'accéder à de nouvelles ressources. Chaque ressource permet de financer davantage de soldats et d'armement. La guerre s'est transformée en un cercle impossible à arrêter.</p>
+<h2>XIII — La vérité derrière Kandar</h2>
+<p>Pourtant, certaines informations restent classifiées. Des documents retrouvés dans une ancienne installation militaire indiqueraient que la découverte du pétrole n'était peut-être pas accidentelle. Selon certaines théories, plusieurs gouvernements auraient eu connaissance de l'existence des réserves bien avant leur découverte officielle.</p>
+<div class="callout red"><b>Question classifiée</b><br>Qui a réellement découvert le pétrole de Kandar ? Et surtout : pourquoi les trois armées ont-elles été attirées sur la même île au même moment ?</div>
+<p>Pour l'instant, aucune réponse officielle n'existe. Mais une chose est certaine : tant que le pétrole coulera sous Kandar, aucune des trois armées ne déposera les armes.</p>
+`};
+P["histoire/histoire-des-armees"]={t:"Histoire des Armées",e:"🌕",c:["Règlement d'OPS V3","l'Histoire"],b:`
+<h2>La Résistance</h2>
+<h3>La naissance</h3>
+<p>À une période marquée par l'expansion d'une grande puissance orientale sur l'île, l'ancien maréchal en poste ordonna l'exécution d'opérations contraires aux principes fondamentaux de l'éthique militaire. Le Polkovnik Sokolov Nikola, alors chef de l'armée, s'opposa formellement à ces directives. Considérant que l'obéissance ne pouvait primer sur l'honneur et l'intégrité institutionnelle, il refusa de s'y conformer.</p>
+<p>Dans un contexte de forte tension interne, Sokolov établit une coordination clandestine avec les Forces Spéciales Spetsnaz du Commandant Sagasta. L'objectif était précis : restaurer l'indépendance décisionnelle de l'armée, neutraliser l'influence corrompue au sein du commandement et préserver l'intégrité stratégique de l'île.</p>
+<p>Une opération ciblée fut menée durant la nuit. Les officiers identifiés comme instigateurs ou soutiens actifs de la dérive furent neutralisés. Les éléments refusant d'adhérer à la restructuration furent écartés définitivement de la chaîne de commandement. <strong>Cet événement constitue la date officielle de création de la Résistance — 23 mai 2024.</strong></p>
+<h3>Période de dissimulation et réorganisation</h3>
+<p>La réorganisation interne fut rapidement détectée par les hautes autorités militaires. Une procédure de traque fut engagée contre les responsables du soulèvement. Afin de garantir la continuité du mouvement, Sokolov adopta une nouvelle identité et se retira temporairement du commandement opérationnel. Avant son départ, il transmit l'autorité militaire au Commandant Sagasta, reconnu pour sa loyauté et ses compétences stratégiques.</p>
+<p>L'engagement des soldats restés fidèles, combiné à l'arrivée de volontaires étrangers, permit une reconstruction progressive des forces. La destruction du porte-avions, symbole d'un ancien appareil stratégique compromis, entraîna la mise en place d'une nouvelle base opérationnelle sur le continent. Cet événement marque le véritable point de consolidation territoriale de la Résistance.</p>
+<p>Promu Général, Sagasta entreprit une restructuration complète : nomination de nouveaux commandants, redéfinition de la doctrine opérationnelle, réorganisation des unités spécialisées, stabilisation de la chaîne hiérarchique. L'armée retrouva cohérence, discipline et efficacité.</p>
+<h3>La crise du haut commandement</h3>
+<p>À la suite de plusieurs victoires stratégiques, le Lieutenant-Général Sokolov, revenu soutenir activement les opérations, fut capturé quelques mois plus tard lors d'une intervention extérieure. Une alerte maximale fut immédiatement déclenchée. La situation nécessitait une légitimité politique et militaire renforcée afin d'éviter toute fracture interne.</p>
+<p>Le Général Sagasta initia alors un vote exceptionnel destiné à désigner un Suprême Leader pour centraliser l'autorité durant la crise. Il obtint la majorité des voix. Investi de cette responsabilité, il procéda à la nomination d'un Secrétaire d'État chargé de la coordination politico-stratégique, Andréas Ajax, et à la désignation d'un Amiral responsable de la gestion de crise et du redéploiement tactique, CJ Anderson.</p>
+<p>Les opérations de recherche furent intensifiées. Le Lieutenant-Général Sokolov fut localisé, libéré et réintégré au commandement. En reconnaissance de son rôle fondateur et de son engagement constant, il est promu Général.</p>
+<h3>Situation actuelle</h3>
+<p>Aujourd'hui, la Résistance opère officiellement sous la bannière de la 1ʳᵉ Empire Résistant. Elle se distingue par une structure hiérarchique consolidée, une doctrine claire axée sur l'indépendance stratégique, une capacité opérationnelle renforcée et une cohésion interne stable. Le Suprême Leader Sagasta assure la direction politique et militaire globale. Le Général Sokolov demeure une figure centrale du commandement et un symbole de l'intégrité fondatrice du mouvement.</p>
+<p>La 1ʳᵉ Force Impériale Résistante n'est plus un mouvement clandestin. Elle constitue désormais une puissance structurée, organisée et déterminée à garantir la sécurité et la souveraineté de l'île.</p>
+<hr>
+<h2>La Zancudo Division</h2>
+<p>À la suite de la découverte de l'île, riche en ressources naturelles telles que le pétrole, certains pays, dont les États-Unis, ont rapidement manifesté leurs intérêts. Le gouvernement américain a alors décidé d'envoyer plusieurs forces armées afin de conquérir ces terres, notamment les Marines Corps et l'US Army.</p>
+<p>Cependant, à la suite de conflits mondiaux, le président des États-Unis a pris la décision de retirer les troupes « officielles ». Mais, au vu des enjeux importants que représente cette île, le gouvernement américain a choisi de laisser une trace de sa présence en créant une armée affiliée indirectement au gouvernement et plus indépendante, se nommant la <strong class="t-blue">Zancudo Division</strong>, faisant d'elle une force privée.</p>
+<p>La Zancudo Division est donc une force militaire d'élite née du chaos de la crise énergétique mondiale. Elle se présente comme une force de maintien de la paix, défendant les valeurs de discipline, d'honneur et de protection des populations locales. Composée de soldats d'exception issus des meilleures unités du monde, elle sécurise les points stratégiques, protège les routes d'approvisionnement et mène des missions humanitaires en soutien aux habitants.</p>
+<p>Pour les populations locales, la Zancudo Division est un symbole de stabilité dans une région en proie aux tensions. Bien qu'elle soit une force privée, ses actions rappellent les principes de l'US Army : protéger les innocents, maintenir la paix et répondre avec professionnalisme aux menaces. <strong>Une armée sans drapeau, mais avec une mission claire : préserver l'ordre et la sécurité.</strong></p>
+<div class="callout"><b>Information</b><br>Les grades, les régiments et tout autre organisme ou fonctionnement de la Zancudo Division sont principalement les mêmes ou inspirés de l'US Army.</div>
+<hr>
+<h2>La Division Hexagonale</h2>
+<h3>Les origines médiévales</h3>
+<p>Moyen Âge (Ve–XVe siècle) : après la chute de l'Empire romain, les royaumes francs forment leurs propres forces armées. Charlemagne bâtit une armée puissante pour défendre et étendre son empire. Au fil du temps, l'armée repose surtout sur la féodalité : les seigneurs fournissent des chevaliers et des hommes d'armes au roi. La Guerre de Cent Ans contre l'Angleterre est un tournant : Jeanne d'Arc contribue à redonner espoir et à renforcer le rôle d'une armée plus nationale.</p>
+<h3>L'époque moderne</h3>
+<p>Les guerres de religion, puis les règnes de François Ier, Henri IV et surtout Louis XIV voient la professionnalisation de l'armée. Sous Louis XIV et son ministre Louvois, la France se dote d'une armée permanente structurée, avec uniformes, logistique et une organisation moderne. L'armée française devient alors la plus puissante d'Europe.</p>
+<h3>Révolution et Empire</h3>
+<p>La Révolution française abolit l'ancienne armée royale et met en place la levée en masse : chaque citoyen est appelé à défendre la patrie. L'armée révolutionnaire puis napoléonienne révolutionne l'art de la guerre avec des tactiques de mobilité et de concentration des forces. Les victoires de Napoléon Ier font de l'armée française une force redoutée, mais les défaites en Russie et à Waterloo marquent la fin de l'Empire.</p>
+<h3>XIXe et XXe siècles</h3>
+<p>L'armée sert dans la défense du territoire et les conquêtes coloniales. La guerre de 1870 contre la Prusse se termine par une lourde défaite. La IIIe République réforme l'armée et instaure le service militaire obligatoire. Lors de la Première Guerre mondiale, l'armée française joue un rôle décisif ; Verdun devient un symbole de résistance. En 1940, malgré une armée nombreuse, la France est vaincue, mais la Résistance, les Forces françaises libres et l'armée d'Afrique participent à la libération. Après 1945, l'armée est engagée en Indochine puis en Algérie.</p>
+<h3>Depuis 1960</h3>
+<p>Sous la Ve République, l'armée française devient une armée professionnelle et moderne. Elle développe une force de dissuasion nucléaire indépendante. Depuis la fin du service militaire obligatoire, c'est une armée de métier. Elle participe à de nombreuses opérations extérieures. Aujourd'hui, elle fait partie des plus importantes au monde et joue un rôle clé dans l'OTAN et l'Union européenne.</p>
+<h3>Marquina — le règne de la Division Hexagonale</h3>
+<p>Sergio Marquina a connu une ascension rapide au sein de la Division Hexagonale. Après une période difficile durant laquelle une grande partie de ses anciens alliés lui tournèrent le dos, il revint sous l'appellation Phoénix. Colonel, Général de Brigade, Général de Division puis finalement Maréchal de France, il finit par prendre la tête de la DH.</p>
+<p>Depuis son arrivée à sa tête, la Division Hexagonale connaît la période la plus dominante de son histoire. Sous ses ordres, la DH s'est emparée de l'avant-poste de la Résistance et, fait inédit jusque-là, ne l'a jamais perdu depuis sa conquête. La Division mena également une attaque majeure contre la base de Zancudo. Pendant près de six mois consécutifs, la DH enchaîna les victoires lors des plus grandes opérations.</p>
+<p>Au-delà de ses opérations militaires et de ses nombreuses collaborations avec la DGSE, Marquina possède également le Domaine Marquina, devenu l'un des symboles de son influence dans la ville. Aujourd'hui, Sergio Marquina reste indissociable de cette période. Le Maréchal n'a pas simplement dirigé la Division Hexagonale : il l'a menée à son apogée.</p>
+`};
+P["hrp"]={t:"Règlement HRP",e:"📕",c:["Règlement d'OPS V3"],b:`
+<p>Le règlement hors roleplay encadre tout ce qui ne relève pas de la fiction : logiciels, rec, comportement, sanctions et vie de la communauté.</p>
+<ul>
+  <li><a href="#hrp/reglement">Règlement HRP</a> — règles techniques et comportementales.</li>
+  <li><a href="#hrp/ticket">Règlement Ticket</a> — comment ouvrir et tenir un ticket staff.</li>
+  <li><a href="#hrp/sanctions">Sanctions</a> — barème et motifs de bannissement.</li>
+  <li><a href="#hrp/discord">Discord</a> — règles du serveur communautaire.</li>
+  <li><a href="#hrp/dossiers">Dossier RP</a> — formulaires officiels.</li>
+</ul>
+`};
+P["hrp/reglement"]={t:"Règlement HRP",e:"📖",c:["Règlement d'OPS V3","Règlement HRP"],b:`
+<h2>Quelques conseils</h2>
+<p>Nous vous recommandons d'installer un logiciel de REC, qui permet d'enregistrer vos dernières minutes de jeu. Dans le cadre du roleplay, l'immersion est essentielle : chaque instant, chaque réplique et chaque action contribue à donner vie à votre personnage. Le staff ne peut pas surveiller toutes les actions en jeu : pour appuyer vos demandes lors d'un ticket, il est fortement conseillé d'utiliser ce type de logiciel.</p>
+<h2>Modification du jeu</h2>
+<p>Vos packs doivent être <strong>LEGIT</strong>. Les packs GF, no bush, no night, clear night, no water, traceur, crossair, bloodFX, no props, peds lumineux, etc. sont <strong>INTERDITS</strong> et punissables.</p>
+<p>Tout mod menu, logiciel de type no recoil, no bush, no props, hitbox, bullet penetration, no ragdoll, ou tout autre logiciel de triche est strictement interdit et entraînera un ban définitif, sans possibilité de retour.</p>
+<p>Tout mod, logiciel tiers ou outil externe permettant de modifier, d'altérer ou d'influencer la caméra du jeu est strictement interdit : Freecam, Flawless Widescreen, CamHunt, Menyoo, Simple Trainer, Lambda Menu, ainsi que tout script, injecteur ou outil offrant une vue caméra non autorisée sur FiveM.</p>
+<p>Dans les graphismes, la qualité des ombres doit être activée au minimum : Normal.</p>
+<h2>HRP</h2>
+<p>Les /me du type « j'té depop », ainsi que les /me contenant des insultes, liés au REC, au freekill ou à tout autre abus, sont interdits pendant et après les scènes. Le /me doit uniquement décrire une action physique que le jeu ne peut pas animer. Tout usage abusif pour provoquer ou narguer un adversaire après sa mort sur un drapeau sera sanctionné immédiatement.</p>
+<h2>Discrimination</h2>
+<p>L'homophobie, la transphobie, le racisme, la pédophilie, la zoophilie, le sexisme ou toute autre forme de discrimination sont strictement interdits et entraîneront un ban définitif.</p>
+<h2>Insulte HRP</h2>
+<p>Toutes insultes, menaces ou actes de harcèlement en HRP ne sont pas tolérés. Rappelez-vous que nous sommes dans un jeu.</p>
+<h2>Mensonges</h2>
+<p>Mentir à un membre du staff est considéré comme un acte de mauvaise foi et est interdit. Toute infraction sera sanctionnée.</p>
+<h2>Avantage via achat boutique</h2>
+<p>Posséder un statut VIP ou avoir effectué tout achat boutique ne confère aucune immunité ni aucun passe-droit. Les contributeurs sont soumis aux mêmes règles et aux mêmes sanctions que l'ensemble des joueurs.</p>
+<h2>Modification d'accessoire</h2>
+<p>Tout accessoire ajouté à une arme n'est pas remboursable. Si vous choisissez de le retirer, vous acceptez de ne pouvoir ni l'échanger, ni être remboursé.</p>
+<h2>Vente HRP</h2>
+<p>Il est interdit de vendre des armes ou tout autre objet contre de l'argent réel. En cas de problème ou d'arnaque lié à cela, le serveur ne pourra en aucun cas être tenu responsable.</p>
+<h2>Échange et vente de compte</h2>
+<p>Les échanges ou prêts de comptes Rockstar et FiveM sont interdits. Si une infraction ou une triche est commise avec votre compte par un tiers, le bannissement s'appliquera à votre identifiant global sans possibilité de retour. La vente de comptes est interdite pour les mêmes motifs.</p>
+<h2>Utilisation de bug / glitch</h2>
+<p>Cela inclut l'abus de mécaniques ou d'animations détournées pour obtenir un avantage au tir (glitch de rechargement rapide, abus de lignes de visée à travers des textures non physiques, forçage de l'apparition des peds). Tout abus pour verrouiller la capture d'un drapeau sera lourdement sanctionné.</p>
+<h2>Enregistrement RP</h2>
+<p>Cette règle s'applique uniquement si votre personnage souhaite utiliser une vidéo au sein de l'histoire du serveur (ex : dashcam pour prouver une trahison entre les nations). Elle ne concerne en aucun cas les clips envoyés en ticket staff, qui restent des preuves administratives HRP tout à fait valables.</p>
+`};
+P["hrp/ticket"]={t:"Règlement Ticket",e:"🎟️",c:["Règlement d'OPS V3","Règlement HRP"],b:`
+<div class="callout"><b>Rappel</b><br>Certaines règles s'appliquent lors de l'ouverture d'un ticket auprès du staff.</div>
+<ul>
+  <li>Utilisez des formules de politesse.</li>
+  <li>N'insultez pas les staffs. Toute insulte dans un ticket résultera d'un close ticket, ainsi que d'un ban Discord et in game.</li>
+  <li>Restez toujours respectueux, même si vous n'êtes pas d'accord avec le staff.</li>
+  <li>N'ouvrez un ticket que pour une raison valable et ne spammez pas les tickets, sous peine de bannissement du Discord.</li>
+  <li>Si vous ne répondez pas dans les heures suivant l'ouverture de votre ticket, celui-ci sera fermé.</li>
+  <li>Soyez clair et précis dans vos demandes.</li>
+  <li>Vous ne pouvez pas choisir quel membre du staff traitera votre ticket.</li>
+  <li>Pour un REC, fournissez la scène complète avec l'audio des deux parties. Un REC incomplet ou coupé ne sera pas accepté.</li>
+  <li>Les plaintes concernant des insultes en MP ou sur d'autres plateformes hors serveur ne seront pas traitées.</li>
+  <li>La catégorie boutique ne sert pas à demander un wipe, un unban, un unjail. Votre ticket sera clos dans ce cas.</li>
+</ul>
+<h2>Respect et politesse</h2>
+<p>L'ouverture d'un ticket commence obligatoirement par des formules de politesse de base. Tout manque de respect, comportement hautain ou insulte envers un membre de l'équipe staff se soldera par la fermeture immédiate du ticket, accompagnée d'une possibilité de bannissement temporaire ou permanent du Discord et en jeu.</p>
+<h2>Abus et spam de tickets</h2>
+<p>Les tickets ne doivent être ouverts que pour des motifs valables (problème technique, question importante, plainte avec preuve). Tout spam, réouverture abusive d'un dossier déjà clôturé ou ouverture de ticket « pour rien » entraînera une possibilité de bannissement.</p>
+<h2>Inactivité du ticket</h2>
+<p>Si vous ne donnez aucune réponse ou aucun signe d'activité dans les 24 heures suivant l'ouverture ou la dernière réponse du staff, le ticket sera automatiquement fermé et considéré comme résolu.</p>
+<h2>Clarté de la demande</h2>
+<p>Soyez immédiatement clair, concis et précis dès le premier message (expliquez le problème, donnez les ID ou noms des joueurs concernés). Il est strictement interdit d'exiger le membre du staff qui traitera votre demande.</p>
+<h2>Conformité des preuves (REC)</h2>
+<p>Pour toute plainte, vous devez fournir une vidéo de la scène complète comprenant l'audio des deux parties. Tout REC coupé au moment qui vous arrange, sans micro de votre côté, ou de mauvaise qualité sera instantanément refusé.</p>
+<h2>Conflits hors serveur</h2>
+<p>L'équipe de modération ne traite aucune plainte concernant des altercations, insultes ou drames survenus en messages privés ou sur d'autres plateformes. Si cela concerne un membre de la Direction ou de la Modération, une possibilité de bannissement peut être envisagée à votre encontre.</p>
+<h2>Catégorie Boutique</h2>
+<p>Les tickets ouverts dans la section Boutique servent uniquement à traiter les problèmes liés aux achats. Toute utilisation de cette catégorie pour demander un unban, un unjail, un wipe ou pour contourner une sanction sera sanctionnée par la fermeture immédiate du ticket sans réponse.</p>
+`};
+P["hrp/sanctions"]={t:"Sanctions",e:"⚠️",c:["Règlement d'OPS V3","Règlement HRP"],b:`
+<div class="callout red"><b>Barème indicatif</b><br>Le non-respect des règles du serveur entraîne des sanctions pouvant aller du jail au ban définitif.</div>
+<table>
+  <tr><th>Motif</th><th>Sanction</th></tr>
+  <tr><td>Comportement jugé trop nuisible (trop de jails)</td><td>Ban « Mentalité inadaptée » — aucun unban possible</td></tr>
+  <tr><td>Discrimination (transphobie, homophobie, racisme, sexisme)</td><td>Ban permanent</td></tr>
+  <tr><td>RP viol</td><td>Ban</td></tr>
+  <tr><td>Utilisation de logiciels tiers</td><td>Ban permanent</td></tr>
+  <tr><td>Non-respect des règles du serveur</td><td>De l'avertissement au ban</td></tr>
+</table>
+`};
+P["hrp/discord"]={t:"Discord",e:"👾",c:["Règlement d'OPS V3","Règlement HRP"],b:`
+<div class="callout"><b>Serveurs officiels</b><br>Discord général Opération Kandar · Discord Zancudo Division · Discord La Résistance · Discord Division Hexagonale.</div>
+<ul>
+  <li>Tous les pseudos Discord doivent rester respectueux. Les pseudos offensants seront sanctionnés.</li>
+  <li>Il est interdit d'insulter qui que ce soit, sous peine de sanction.</li>
+  <li>Le channel discussion HRP est destiné à l'entraide et à la communication entre joueurs.</li>
+  <li>Vérifiez bien que vos photos sont postées dans le bon channel : HRP ou RP.</li>
+  <li>Toute publicité pour un serveur entraîne un bannissement.</li>
+  <li>Pour toute question ou problème lié au serveur, créez un ticket sur Discord.</li>
+  <li>Évitez de spammer les membres du staff.</li>
+</ul>
+`};
+P["hrp/dossiers"]={t:"Dossier RP",e:"📚",c:["Règlement d'OPS V3","Règlement HRP"],b:`
+<div class="callout red"><b>Dossier Mort RP</b><br>Afin d'éviter toute confusion, un dossier pré-rempli est mis à votre disposition. Merci de l'utiliser obligatoirement. Une fois complété, ouvrez un ticket Discord et ping le Responsable Dossier afin que le dossier soit validé et archivé.</div>
+<div class="callout"><b>Dossier Désertion</b><br>Même procédure : dossier pré-rempli obligatoire, puis ticket Discord avec ping du Responsable Dossier.</div>
+<div class="callout"><b>Dossier Infiltration Base</b><br>Même procédure : dossier pré-rempli obligatoire, puis ticket Discord avec ping du Responsable Dossier.</div>
+`};
+P["rp"]={t:"Règlement RP",e:"📙",c:["Règlement d'OPS V3"],b:`
+<p>Le règlement roleplay définit le vocabulaire, les notions et les comportements attendus en scène.</p>
+<ul>
+  <li><a href="#rp/lexique">Lexique RP</a> — le vocabulaire immersif à employer.</li>
+  <li><a href="#rp/notions">Notions de base du RP</a> — les concepts fondamentaux.</li>
+  <li><a href="#rp/regles">Règles basiques</a> — les interdits de scène.</li>
+</ul>
+`};
+P["rp/lexique"]={t:"Lexique RP",e:"📒",c:["Règlement d'OPS V3","Règlement RP"],b:`
+<p>Dans un serveur de simulation roleplay, vous devez avoir un vocabulaire proche de la réalité pour ne pas casser l'immersion des autres participants.</p>
+<table>
+  <tr><th>Terme</th><th>Signification</th></tr>
+  <tr><td>Mal de tête</td><td>Crash du joueur / problèmes visuels</td></tr>
+  <tr><td>Tempête</td><td>Reboot du serveur</td></tr>
+  <tr><td>Papillon</td><td>Staff</td></tr>
+  <tr><td>Avoir un chewing-gum</td><td>Joueur qui se téléporte</td></tr>
+  <tr><td>Prendre une pastille</td><td>Régler un problème micro</td></tr>
+  <tr><td>GoPro / DashCam / Lunette violette</td><td>Enregistrer le RP, ou être en live</td></tr>
+  <tr><td>Faire une sieste</td><td>Déco / reco</td></tr>
+  <tr><td>Aller dormir</td><td>Déconnecter du serveur</td></tr>
+  <tr><td>Parler chinois</td><td>Parler HRP</td></tr>
+  <tr><td>Déchirement de visa</td><td>Avoir pris un wipe</td></tr>
+  <tr><td>Muscle</td><td>Touche du clavier</td></tr>
+  <tr><td>Aller dans sa tête</td><td>Être AFK</td></tr>
+  <tr><td>Prendre la voie 9 ¾</td><td>Passer sous la map</td></tr>
+</table>
+`};
+P["rp/notions"]={t:"Notions de base du RP",e:"⌨️",c:["Règlement d'OPS V3","Règlement RP"],b:`
+<h2>PowerGaming</h2>
+<p>Réaliser une action irréalisable IRL pour arriver à ses fins. Utiliser des bugs, des glitches, ou réaliser des actions irréalistes qui défient les lois de la physique.</p>
+<h2>MetaGaming</h2>
+<p>Utiliser des informations ou des moyens extérieurs au jeu pour obtenir un avantage en RP. Se baser sur des informations provenant d'un canal HRP lors d'une scène RP.</p>
+<h2>Mass RP</h2>
+<p>Vous évoluez dans un pays de plusieurs millions d'habitants. La ville ne se limite pas aux joueurs connectés : certains quartiers sont peuplés par des PNJ.</p>
+<h2>Zone Safe</h2>
+<p>Il est interdit de se rendre dans ces lieux armé, cagoulé, ou d'y commettre des actions illégales. Il est interdit d'attendre quelqu'un à la sortie d'une zone safe pour le braquer, ou de fuir dans une zone safe alors que vous êtes en danger.</p>
+<h2>NoFear</h2>
+<p>Ne pas exprimer la peur lorsqu'on est braqué. Même les militaires ressentent la peur : si vous êtes braqué, vous devez coopérer et montrer que vous craignez pour votre vie.</p>
+<h2>NoPain</h2>
+<p>Ne pas montrer la douleur subie lors d'un accident, d'un coup ou d'une torture. Si vous percutez un mur à 200 km/h, vous devez interpréter la douleur.</p>
+<h2>Freekill</h2>
+<p>Tuer un joueur sans raison ni scène RP. Une justification RP est obligatoire.</p>
+<h2>Fairplay</h2>
+<p>Adopter une attitude respectueuse et suivre les règles rigoureusement. Votre objectif doit être d'offrir une expérience agréable aux autres joueurs.</p>
+<h2>Force RP</h2>
+<p>Contraindre un joueur à participer à une scène qui dépasse les limites de l'éthique ou du bon sens.</p>
+<h2>Win RP</h2>
+<p>Ne laisser aucune échappatoire à l'autre joueur et mal accepter la défaite. Acceptez vos pertes.</p>
+<h2>Bunny Hopping</h2>
+<p>Appuyer de manière répétée sur la touche de saut pour augmenter artificiellement sa vitesse. Assimilable au PowerGaming.</p>
+<h2>StreamHack</h2>
+<p>Utiliser un live ou une rediffusion pour avantager votre RP. Tout cas de streamhack peut entraîner un bannissement permanent.</p>
+<h2>Use Bug</h2>
+<p>Exploiter volontairement un bug ou un glitch pour tirer avantage d'une mécanique du jeu.</p>
+<h2>Chiken Run</h2>
+<p>Se déplacer de manière exagérée de gauche à droite dans le but d'esquiver les tirs.</p>
+<h2>Revenge Kill</h2>
+<p>Se venger d'un joueur qui vous a mis coma ou causé votre mort RP.</p>
+<h2>Carkill</h2>
+<p>Tuer ou percuter volontairement un joueur avec un véhicule.</p>
+<h2>New Life Rule</h2>
+<p>Ignorer tout ce qui s'est passé avant votre coma ou votre mort RP. Si vous êtes tué lors d'une fusillade, vous ne pouvez pas revenir immédiatement sur la scène.</p>
+<h2>Drive-By</h2>
+<p>Tirer depuis un véhicule en mouvement. Un drive-by doit se faire à l'arrêt ou à faible vitesse.</p>
+<h2>Free Loot</h2>
+<p>Fouiller un joueur sans scène RP préalable. Autorisé seulement lors d'une prise d'otage, pour les kevlars, munitions et nourriture.</p>
+<h2>Wipe</h2>
+<p>Recréer un personnage de manière cohérente avec son RP ou après une mort RP. Après un wipe, tous vos effets en jeu sont perdus, sauf les armes de boutique, les cosmétiques, le statut VIP et le coffre OPS. Un joueur peut wipe au maximum une fois toutes les deux semaines.</p>
+<h2>Register</h2>
+<p>Il est interdit de changer d'identité de votre propre initiative, sauf personnage buggé ou autorisation d'un responsable. Les Pilliards proposent un service de changement de carte d'identité, payant en RP.</p>
+`};
+P["rp/regles"]={t:"Règles basiques",e:"🖱️",c:["Règlement d'OPS V3","Règlement RP"],b:`
+<h2>Langage HRP</h2>
+<p>Lors de vos scènes RP, toute utilisation de langage hors RP est strictement interdite. Il n'est pas autorisé de faire référence à un ticket Discord pendant une scène RP.</p>
+<h2>Double vocal</h2>
+<p>Il est formellement interdit de transmettre des informations de jeu par un canal vocal extérieur à FiveM. Communiquer sa position via un vocal Discord est interdit.</p>
+<h2>RP Sexe</h2>
+<p>Le RP de nature sexuelle n'est pas autorisé sur le serveur.</p>
+<h2>Mafia Stunting</h2>
+<p>Il est interdit d'effectuer des sauts irréalistes avec un véhicule. Sauter d'un pont et repartir comme si de rien n'était est interdit.</p>
+<h2>Porter en roulant</h2>
+<p>Il est interdit de conduire un véhicule tout en portant une personne, morte ou vivante.</p>
+<h2>Pneus crevés</h2>
+<p>Il est interdit de continuer à rouler avec plus de deux pneus crevés. Pour les motos, la limite est fixée à un seul pneu crevé.</p>
+<h2>Mort RP</h2>
+<p>Vous devez disposer de motifs valables et préparer un dossier complet. Il est interdit de donner vos objets, votre argent ou vos armes avant une mort RP. Soumettez votre dossier via un ticket.</p>
+<h2>Seconde vie</h2>
+<p>Après un wipe, il est interdit de recréer un personnage avec le même nom ou le même background.</p>
+<h2>HRP</h2>
+<p>Il est interdit de réagir en HRP à une situation HRP. Tuer un joueur sans justification parce qu'il vous attaque hors RP n'est pas autorisé.</p>
+<h2>Use Bug</h2>
+<p>L'utilisation de usebug est strictement interdite.</p>
+<h2>Raccourci RP</h2>
+<p>Il est interdit d'identifier un joueur sans qu'il porte un signe distinctif.</p>
+<h2>RP Viol</h2>
+<p>Les scènes de RP à caractère sexuel non consensuel ou dégradant sont strictement interdites et punissables.</p>
+<h2>Tenue</h2>
+<p>Il est interdit de changer de tenue ou de retirer son sac pendant une scène RP.</p>
+<h2>Logique RP</h2>
+<p>Privilégiez toujours l'interaction plutôt que la violence. Cela offre des possibilités de sortie à l'autre joueur.</p>
+<h2>Arnaque</h2>
+<p>Les arnaques et comportements malhonnêtes sont strictement interdits : fausses ventes d'armes, de biens immobiliers, de drogues ou d'autres objets.</p>
+`};
+P["armees"]={t:"Règlement des Armées",e:"💻",c:["Règlement d'OPS V3"],b:`
+<p>Le règlement des armées encadre les régiments, les spécialités et l'ensemble des limitations d'engagement.</p>
+<ul>
+  <li><a href="#armees/principal">Règlement Principal</a> — règles générales et interdictions.</li>
+  <li><a href="#armees/regiments">Règlement Régiments</a> — infanterie, véhicules, aviation, forces spéciales.</li>
+  <li><a href="#armees/specialites">Règlement Spécialités</a> — parachutiste, plongeur, armement lourd, sniper, médecin.</li>
+</ul>
+`};
+P["armees/principal"]={t:"Règlement Principal",e:"📗",c:["Règlement d'OPS V3","Règlement des Armées"],b:`
+<div class="callout"><b>Préambule</b><br>Afin de garantir une expérience immersive, équitable et respectueuse pour tous, il est impératif de respecter les règles suivantes. Toute infraction pourra entraîner des sanctions allant de l'avertissement au bannissement définitif.</div>
+<h2>Les interdictions</h2>
+<ul>
+  <li>Il est interdit de prendre un véhicule appartenant à une autre faction, même pour tirer ou s'en servir temporairement.</li>
+  <li>Chaque joueur peut transporter au maximum 8 kevlars dans son inventaire.</li>
+  <li>Les roulades en situation de combat sont interdites.</li>
+  <li>Les libanaises sont autorisées uniquement avec une arme de poing, ou avec une mitrailleuse, et doivent être utilisées raisonnablement.</li>
+  <li>Il est interdit d'usurper l'identité d'un joueur en RP.</li>
+  <li>L'utilisation des émotes est strictement interdite en situation de combat ou sur un point de capture.</li>
+  <li>Il est obligatoire de porter un sac sur soi, n'importe lequel, ou celui de votre spécialité.</li>
+  <li>Toute interaction envers un mort (insultes, provocations, tirs) est interdite, sauf pour les alliés qui peuvent récupérer le corps.</li>
+</ul>
+<h2>Point de capture</h2>
+<ul>
+  <li>Il est interdit de placer des props sur les zones de capture.</li>
+  <li>Vous n'avez pas le droit de vous promener pieds nus sur l'ensemble de la carte.</li>
+  <li>Il est strictement interdit d'utiliser la commande /otage en plein combat.</li>
+  <li>Un joueur seul peut capturer un point en dessous de 40 joueurs. Au-dessus de 40 joueurs, minimum 3 joueurs.</li>
+  <li>Seules deux opérations distinctes peuvent mener une capture en même temps.</li>
+</ul>
+<h2>Tir sur convoi</h2>
+<p>La règle du FearRP reste pleinement applicable. Un groupe largement inférieur en nombre ne peut pas engager un convoi disposant d'une supériorité évidente. Un convoi se constitue d'un minimum de 3 véhicules.</p>
+<h2>Port du casque en opération</h2>
+<p>En opération, le port du casque est obligatoire pour tous les membres d'une faction, y compris les officiers généraux. Tout manquement est considéré comme une faute grave.</p>
+<h2>État-Major de réserve ou vétéran</h2>
+<p>L'accès est soumis à la validation du Responsable Serveur. Le joueur doit avoir réalisé des tâches à la hauteur de la fonction et justifier d'une ancienneté minimale dans un grade élevé.</p>
+<h2>Personnage RP</h2>
+<ul>
+  <li>Lors de l'arrivée dans sa première armée, il est obligatoire de passer par le grade de Soldat.</li>
+  <li>Il est interdit d'obtenir un grade supérieur à Soldat sans autorisation préalable du responsable serveur.</li>
+  <li>Il est interdit de faire allusion à votre ancien personnage avec des termes tels que « cousin » ou « frère ».</li>
+  <li>Votre personnage n'est pas un super-héros. Trop de Win RP peut entraîner un wipe.</li>
+  <li>En cas de No Fear lors d'une prise d'otage et si votre personnage se fait abattre, vous êtes soumis à une Mort RP.</li>
+</ul>
+<h2>Rôleplay infiltration</h2>
+<p>Il est strictement interdit de transmettre volontairement des informations internes de votre armée à une armée adverse, sauf en cas de dossier de désertion. La loyauté envers son armée est obligatoire.</p>
+<h2>Mentalité roleplay</h2>
+<p>Toute mentalité exclusivement orientée « gunfight » est lourdement sanctionnée. Le serveur est basé sur le roleplay avant tout. Les packs GF répétés, les regroupements abusifs et les comportements agressifs permanents peuvent entraîner de lourdes sanctions.</p>
+<h2>Désertion</h2>
+<ul>
+  <li>Toute tentative de désertion doit faire l'objet d'un dossier préalable.</li>
+  <li>Toute tentative déjouée peut entraîner une Mort RP.</li>
+  <li>Un déserteur ne pourra pas obtenir un grade supérieur à Sergent dans une nouvelle armée.</li>
+  <li>Un personnage ne peut déserter qu'une seule fois : ensuite, le wipe est obligatoire.</li>
+  <li>En désertant, vous perdez 70 % de la valeur de votre inventaire.</li>
+</ul>
+<h2>Mort RP</h2>
+<p>Il est obligatoire d'ouvrir un ticket et de déposer un dossier détaillé. Une fois validée, le joueur dispose de 2 semaines pour faire usage de la Mort RP.</p>
+<div class="callout red"><b>Prérogatives par faction</b><br>La Résistance peut prononcer une Mort RP via ses Officiers Généraux. La Zancudo Division le peut après passage devant un tribunal militaire. La Division Hexagonale n'a aucun droit de Mort RP sur ses propres membres.</div>
+<h2>Point de récolte</h2>
+<p>Les points de récolte, de traitement et de vente sont des zones de non-engagement. Les alliances interarmées y sont interdites. En cas de face à face, 10 minutes de négociation sont accordées.</p>
+<h2>Les PED</h2>
+<p>Un joueur en PED est considéré comme un personnage séparé. En PED civil, il n'a aucun accès aux bases et ne peut pas participer aux points de capture. Utiliser un PED pour récupérer de la vie sur un point est considéré comme du Use Bug.</p>
+<h2>Reconnexion sur un point</h2>
+<p>Un joueur qui se reconnecte sur un point ne peut pas être pris en otage immédiatement. Il doit faire un /report et demander une téléportation vers sa base si nécessaire.</p>
+<h2>Garages et équipements</h2>
+<p>Tout véhicule non enregistré sera retiré sans préavis. Toute demande de véhicule spécifique doit passer par un ticket Discord. L'utilisation d'une tenue ou d'un objet volé lors d'une prise d'otage nécessite l'autorisation d'un Super Administrateur.</p>
+<h2>Carte d'identité</h2>
+<p>Lors d'une prise d'otage, vous devez communiquer votre carte d'identité, votre grade et vos fonctions. Les Forces Spéciales utilisent des plaques d'identification comportant nom de code, régiment, date de naissance, sexe et taille.</p>
+<h2>Prise d'otage</h2>
+<ul>
+  <li>Toute forme de torture est strictement interdite.</li>
+  <li>Le Force RP à des fins d'humiliation nécessite le consentement préalable du joueur.</li>
+  <li>Une seule prise d'otage toutes les 12 heures par faction et par faction ciblée.</li>
+  <li>Aucune PO entre 2h00 et 10h00.</li>
+  <li>Après une PO entre deux factions, aucune des deux ne peut réitérer pendant 6 heures.</li>
+  <li>Impossible de prendre en otage un joueur en dessous de 50 joueurs connectés.</li>
+  <li>Une PO ne peut pas dépasser 1h30, prolongeable de 30 minutes via /report.</li>
+  <li>Le négociateur doit être au minimum officier subalterne.</li>
+</ul>
+<h3>Barème des rançons par catégorie de grade</h3>
+<table>
+  <tr><th>Catégorie</th><th>Rançon maximale</th></tr>
+  <tr><td>Militaire du rang</td><td>50 000 $ – 100 000 $</td></tr>
+  <tr><td>Sous-officier</td><td>500 000 $ – 2 500 000 $</td></tr>
+  <tr><td>Sous-officier supérieur</td><td>2 500 000 $ – 5 000 000 $</td></tr>
+  <tr><td>Officier subalterne</td><td>5 000 000 $ – 20 000 000 $</td></tr>
+  <tr><td>Officier supérieur</td><td>20 000 000 $ – 50 000 000 $</td></tr>
+  <tr><td>Officier général</td><td>50 000 000 $ – 100 000 000 $</td></tr>
+</table>
+<h3>Loot lors d'une PO</h3>
+<p>Vous pouvez récupérer l'intégralité des kevlars, médikits, bandages, chargeurs, rations et consommables, un seul objet spécial au maximum, et entre 0 et 75 % de l'argent liquide. La scène doit avoir été validée par un Super Administrateur.</p>
+<h3>Raisons acceptées / refusées</h3>
+<p><strong>Acceptées :</strong> objectif stratégique clair, renseignement précis et crédible, avancement de lore, intimidation politique, représailles RP cohérentes (traître, saboteur).</p>
+<p><strong>Refusées :</strong> « on veut des infos » sans précision, PO sans objectif, PO répétitive, PO sur la première personne croisée, PO juste pour provoquer un fight.</p>
+<h2>Zones Safe et infrastructures</h2>
+<p>Il est interdit de tirer ou d'engager un combat en zone Safe, d'y poursuivre un joueur, de camper à la sortie, ou d'y braquer et kidnapper. Les zones neutres incluent la contrebande, la zone fortifiée, l'accueil et la formation des civils, et les zones de vente. Les bases, avant-postes, porte-hélicoptères, porte-avions, bunkers et villas sont des infrastructures de faction.</p>
+<h2>Attaques et infiltrations de territoire</h2>
+<p>Toute attaque de territoire doit être signalée au staff (gérant ou +) pour autorisation. Une seule attaque par territoire tous les mois sous dossier, avec un minimum de vingt assaillants. Aucun nouveau dossier sur le même territoire pendant 6 semaines.</p>
+<h2>Alliances</h2>
+<p>Toute demande de pacte ou d'alliance doit passer par un dossier via un ticket Discord. Aucune alliance n'est valide sans validation de l'administration.</p>
+`};
+P["armees/regiments"]={t:"Règlement Régiments",e:"📕",c:["Règlement d'OPS V3","Règlement des Armées"],b:`
+<div class="callout"><b>Un seul régiment</b><br>Un joueur ne peut disposer que d'un seul régiment et doit le conserver durant toute l'opération. Les régiments disponibles : Infanterie + Tankiste/Anti Aérien, ou Infanterie + Pilote d'hélicoptère, ou Aviateur, ou Pilote d'hélicoptère.</div>
+<h2>Infanterie</h2>
+<p>Votre mission est de tenir la ligne, progresser sous le feu ennemi et sécuriser chaque position. Évitez toute escalade inutile et gardez un esprit fair-play dans l'utilisation des véhicules terrestres.</p>
+<ul>
+  <li>Interdit de tirer sur les hélicoptères Cargobob et CargobobV5, quel que soit le moyen employé.</li>
+  <li>Les tirs sur les avions sont interdits.</li>
+  <li>Interdit de monter sur les cartons ou caisses à l'entrée du point Écho ou du point Zulu.</li>
+  <li>Fear RP obligatoire en présence d'un tank.</li>
+  <li>Interdit de tirer sur un hélicoptère, sauf s'il vous engage.</li>
+</ul>
+<h2>Véhicules non armés</h2>
+<p>Un passager qui tire rend le véhicule armé. Si votre véhicule fume, retournez à la base 5 minutes ou réparez-le. Interdit de garer devant les portes du point Écho, la grange du point Kilo ou le point Zulu. Trois sommations espacées de 3 secondes rendent un véhicule armé 10 secondes après la troisième.</p>
+<h2>Véhicules armés</h2>
+<p>Tir autorisé sur l'infanterie et les véhicules armés. Maximum 4 NightShark en événement, 2 en opération classique. Limite : 3 véhicules armés par opération, 6 sur base.</p>
+<table>
+  <tr><th>Véhicule</th><th>Règles</th></tr>
+  <tr><td>Squaddie Tourelle</td><td>Tir infanterie et véhicules armés, tir en roulant autorisé</td></tr>
+  <tr><td>Barrage</td><td>1 grenade / 5 s, tir infanterie, tir en roulant autorisé</td></tr>
+  <tr><td>Dune V3</td><td>1 grenade / 5 s, tir infanterie et véhicules armés</td></tr>
+</table>
+<h2>Véhicules lourds</h2>
+<p>Tir à la mitrailleuse sur l'infanterie, canon sur les véhicules armés. Limite : 5 véhicules lourds par opération, 10 sur base.</p>
+<table>
+  <tr><th>Véhicule</th><th>Limite</th><th>Règles</th></tr>
+  <tr><td>Remorque Tourelle</td><td>—</td><td>Mitrailleuse sur infanterie et véhicules ; canon explosif sur véhicules armés ; canon AA sur aériens</td></tr>
+  <tr><td>APC</td><td>2</td><td>Canon explosif et missiles contre véhicules armés uniquement</td></tr>
+  <tr><td>Chernobog</td><td>1</td><td>5 tirs puis 10 s de rechargement ; tanks, hélicoptères, avions</td></tr>
+  <tr><td>Khanjali</td><td>2</td><td>1 grenade / 5 s ; infanterie et véhicules armés</td></tr>
+  <tr><td>Bastion</td><td>3</td><td>Canon contre véhicules armés, tanks, avions, hélicoptères</td></tr>
+  <tr><td>Basilisk</td><td>1</td><td>Interdit sur infanterie et dans l'eau</td></tr>
+  <tr><td>Squaddie Missile</td><td>3</td><td>4 tirs puis 10 s ; tanks, véhicules armés, aériens</td></tr>
+  <tr><td>Anvil</td><td>1</td><td>Canon contre tanks et aériens ; tourelle contre véhicules armés</td></tr>
+  <tr><td>Halberd</td><td>5</td><td>Véhicules armés, tanks, aériens</td></tr>
+  <tr><td>Hailstorm</td><td>2</td><td>Véhicules armés, tanks, aériens</td></tr>
+  <tr><td>Argus</td><td>1</td><td>Véhicules armés, tanks, aériens</td></tr>
+</table>
+<p>Il est autorisé de détruire un véhicule non armé et vide avec un char. Les chars sont considérés comme tout-terrain.</p>
+<h2>Aviation</h2>
+<p>Maximum 6 avions. Temps de vol limité à 30 minutes, puis RTB obligatoire. Le transport d'un véhicule armé rend le transporteur armé. Maximum 2 véhicules légers et 1 véhicule lourd en /securecargo par Avenger.</p>
+<table>
+  <tr><th>Arme</th><th>Cadence</th></tr>
+  <tr><td>Canon explosif</td><td>5 s de tir, 10 s de rechargement</td></tr>
+  <tr><td>Mitraillette</td><td>30 s de tir, 10 s de rechargement</td></tr>
+  <tr><td>Missiles</td><td>1 missile, 5 s de rechargement</td></tr>
+</table>
+<p>Capacité : 6 missiles, sauf Molotok et Pyro (8). Interdit de tirer sur un PAX au sol avec les mitraillettes explosives. Raiju : VTOL uniquement sur base d'affectation ou AP. Fumée : couleur de son armée (Zancudo noir/bleu, Résistance rouge/vert, DH jaune/beige). Tenue de pilote obligatoire.</p>
+<h2>Hélicoptère</h2>
+<p>Maximum 5 hélicoptères. Temps de vol 30 minutes puis RTB. Interdit d'embarquer un véhicule d'une autre faction pour le voler. Interdit de tirer sur un PAX au sol au canon explosif. Interdit de capturer un point depuis un hélicoptère. Piloter au-dessus d'ennemis visant activement est du NoFear. Trois sommations de 10 secondes avant risque d'abattage. Limite : 8 missiles à tête chercheuse et 4 salves par appareil de combat. Tenue de pilote obligatoire.</p>
+<h2>Forces Spéciales</h2>
+<p>Soumises aux mêmes règles que toutes les autres unités. Maximum trois régiments de forces spéciales par armée, 30 FS tous groupes confondus, un régiment d'unité spécialisée par armée et 10 personnes maximum dans ce groupe.</p>
+`};
+P["armees/specialites"]={t:"Règlement Spécialités",e:"📘",c:["Règlement d'OPS V3","Règlement des Armées"],b:`
+<div class="callout"><b>Une seule spécialité</b><br>Un joueur ne peut disposer que d'une seule spécialité et doit la conserver durant toute l'opération. Disponibles : Parachutiste, Plongeur, Armement Lourd, Sniper, Médecin de Combat.</div>
+<h2>Parachutage</h2>
+<ul>
+  <li>Minimum 3 participants.</li>
+  <li>Interdit de tirer sur les joueurs en cours de déploiement : attendez qu'ils soient posés.</li>
+  <li>Les pilotes peuvent se parachuter d'urgence mais doivent jouer leur arme dédiée au sol.</li>
+  <li>Sac parachute cohérent obligatoire. Tandem possible via /otage.</li>
+</ul>
+<h2>Plongeur</h2>
+<ul>
+  <li>Équipement : SMG ou fusil à pompe, accompagné d'un pistolet.</li>
+  <li>Équipement de plongée cohérent obligatoire.</li>
+  <li>Interdit de parler sous l'eau, sauf à la radio.</li>
+  <li>Interdit de capturer un point depuis l'eau.</li>
+</ul>
+<h2>Armement lourd</h2>
+<ul>
+  <li>Sac n°145 ou n°147 obligatoire.</li>
+  <li>Maximum 3 personnes lourdement armées par opération.</li>
+  <li>Arme lourde combinable uniquement avec SMG + pistolet ou fusil à pompe + pistolet.</li>
+  <li>Grenades fumigènes, BZ et flash autorisées en intérieur ; explosives en extérieur uniquement.</li>
+  <li>Limites : 1 fumigène, 1 BZ, 1 flash par personne ; 5 de chaque + 5 explosives par soldat lourd.</li>
+  <li>RPG contre véhicules armés uniquement. Javelin réservé aux chars, avec Lock obligatoire.</li>
+  <li>10 s entre deux tirs de RPG, 30 s entre deux tirs de Javelin. Tir à 100 m minimum.</li>
+  <li>Munitions : 6 roquettes RPG ou 2 Javelin maximum, puis réapprovisionnement.</li>
+</ul>
+<h2>Sniper (THP)</h2>
+<ul>
+  <li>Maximum 2 snipers par armée en opération.</li>
+  <li>Tenue Ghillie ou Viper obligatoire — sans elle, vous n'êtes pas considéré THP.</li>
+  <li>Tir à 100 m minimum de la cible et du contour de la zone, sinon pistolet uniquement.</li>
+  <li>Interdit de tirer depuis un véhicule. Interdit en THP lors des opérations spéciales annoncées.</li>
+  <li>Attendre qu'un hélicoptère ait atterri et que ses occupants soient descendus et armés.</li>
+  <li>Interdit de tirer sur un véhicule en mouvement, sauf occupant en tourelle.</li>
+</ul>
+<h2>Médecin de combat</h2>
+<ul>
+  <li>Spécialisation médecin, sac médical et gants chirurgicaux blanc/bleu obligatoires ; sac à croix rouge pour réanimer.</li>
+  <li>Maximum 5 médecins par opération, 7 en événement.</li>
+  <li>12 médikits et 15 bandages maximum par médecin.</li>
+  <li>Interdit de réanimer quelqu'un pour le prendre en otage.</li>
+  <li>Interdit de transporter ou stocker des médikits et bandages sans être médecin.</li>
+  <li>Interdit de tirer sur un véhicule médical non armé, sur un médecin non hostile, ou sur un médecin en train de soigner.</li>
+  <li>Le médecin doit déplacer le blessé hors de la zone de tir avant de réanimer.</li>
+</ul>
+`};
+P["guide/se-connecter"]={t:"Se connecter",e:"⚙️",c:["Guide OPS"],b:`
+<h2>Première méthode</h2>
+<ol>
+  <li>Cliquez sur <strong>Jouer</strong>.</li>
+  <li>Recherchez <strong>Shadow RP</strong> dans la liste des serveurs FiveM.</li>
+  <li>Cliquez sur le serveur, puis sur <strong>Se connecter</strong>.</li>
+</ol>
+<h2>Deuxième méthode</h2>
+<p>Appuyez sur <span class="kbd">F8</span> dans le menu FiveM et collez : <code>connect cfx.re/join/zxed3d</code>. Appuyez sur <span class="kbd">Entrée</span> et vous voilà en cours de connexion.</p>
+<div class="callout"><b>Problème de connexion ?</b><br>Cela peut venir de FiveM. Vérifiez l'état des serveurs sur Cfx.Re.</div>
+`};
+P["guide/debuter"]={t:"Débuter en tant que nouveau joueur",e:"🚹",c:["Guide OPS"],b:`
+<h2>Comment rejoindre OPS ?</h2>
+<p>Connectez-vous en tapant dans la barre de recherche « Shadow RP », ou via <span class="kbd">F8</span> → <code>connect cfx.re/join/zxed3d</code>.</p>
+<h2>Quelles sont les touches du serveur ?</h2>
+<p>Toutes les touches sont modifiables dans configuration de touche → OPS Rôleplay. En faisant <span class="kbd">F5</span> vous avez directement la liste de l'ensemble des touches du serveur.</p>
+<h2>Comment wipe son personnage ?</h2>
+<p>Ouvrez un ticket. Prenez un screen de votre ID unique (retrouvable en faisant <span class="kbd">Échap</span> ou <span class="kbd">F5</span>), puis écrivez la raison de votre demande de wipe.</p>
+<h2>Comment rejoindre une faction ?</h2>
+<p>Rendez-vous dans la catégorie faction et rejoignez le Discord de la faction souhaitée.</p>
+`};
+P["guide/jeton"]={t:"Jeton Boutique",e:"🪙",c:["Guide OPS","Débuter en tant que nouveau joueur"],b:`
+<div class="callout"><b>Événement exclusif</b><br>Le Jeton Boutique est une récompense exceptionnelle et extrêmement rare.</div>
+<p>Ce jeton permet à un joueur de récupérer gratuitement l'intégralité des armes et objets présents dans sa boutique journalière, en une seule utilisation. Pour tenter de l'obtenir, participez aux captures de territoires avec votre faction.</p>
+<h2>À quoi sert le Jeton Boutique ?</h2>
+<ul>
+  <li>Vous recevez gratuitement toutes les armes présentes dans votre boutique journalière.</li>
+  <li>Vous recevez également tous les items et objets proposés dans cette boutique.</li>
+  <li>Le jeton est automatiquement consommé après son utilisation.</li>
+</ul>
+<h2>Dates d'utilisation</h2>
+<p>Du 11 au 19 novembre 2026 inclus. En dehors de cette période, son utilisation est désactivée.</p>
+<h2>Comment l'obtenir ?</h2>
+<p>Le jeton peut être obtenu en remportant un point de capture. À chaque capture réussie, une probabilité est calculée. Si un jeton est obtenu, il est attribué à un seul joueur éligible de la faction gagnante.</p>
+<h2>Probabilités</h2>
+<table>
+  <tr><th>Période</th><th>Multiplicateur</th><th>Chance</th></tr>
+  <tr><td>Heures normales</td><td>x1</td><td>1 sur 137 500</td></tr>
+  <tr><td>Heures d'or</td><td>x1,5</td><td>1 sur 91 667</td></tr>
+  <tr><td>Heures platine</td><td>x2</td><td>1 sur 68 750</td></tr>
+</table>
+<h3>Heures d'or</h3>
+<p>Lundi, mardi, jeudi et vendredi de 21h00 à 23h00.</p>
+<h3>Heures platine</h3>
+<p>Mercredi, samedi et dimanche de 21h00 à 00h00.</p>
+<h2>Factions éligibles</h2>
+<p>Division Hexagonale, Zancudo Division et Résistance. Les civils ne sont pas éligibles.</p>
+<div class="callout red"><b>Annonce serveur</b><br>L'obtention d'un jeton déclenche une annonce globale avec le pseudo du gagnant et un son exclusif, ainsi qu'une animation réservée au gagnant.</div>
+`};
+P["guide/faction"]={t:"Comment rejoindre une faction ?",e:"🔎",c:["Guide OPS","Débuter en tant que nouveau joueur"],b:`
+<div class="callout"><b>Localisation des factions</b><br>Zancudo Division · La Résistance · Division Hexagonale.</div>
+<h2>Procédure</h2>
+<ol>
+  <li>Téléportez-vous via les PNJ à la base choisie.</li>
+  <li>Une fois téléporté, parlez au PNJ garde de la base.</li>
+  <li>Attendez l'arrivée d'un formateur.</li>
+</ol>
+<p>Bonne immersion, et bon jeu.</p>
+`};
+P["guide/touches"]={t:"Touches InGame",e:"⌨️",c:["Guide OPS","Débuter en tant que nouveau joueur"],b:`
+<p>Voici les touches du serveur. Elles peuvent être changées via <span class="kbd">Échap</span> → Paramètres → Configuration des touches → OPS Rôleplay.</p>
+<table>
+  <tr><th>Action</th><th>Touche</th></tr>
+  <tr><td>Activer le chat vocal</td><td>Échap → Paramètres → Chat vocal</td></tr>
+  <tr><td>Touche de la radio</td><td>Configurable</td></tr>
+  <tr><td>Boutique en jeu</td><td><span class="kbd">F1</span></td></tr>
+  <tr><td>Inventaire</td><td><span class="kbd">F5</span> → Inventaire</td></tr>
+  <tr><td>Portefeuille / Préférences</td><td><span class="kbd">F5</span> → Portefeuille</td></tr>
+  <tr><td>Menu Faction</td><td><span class="kbd">F6</span></td></tr>
+  <tr><td>Menu Régiment</td><td><span class="kbd">F7</span></td></tr>
+  <tr><td>Distance de vocal</td><td><span class="kbd">F11</span></td></tr>
+  <tr><td>Trébucher</td><td><span class="kbd">J</span></td></tr>
+  <tr><td>S'accroupir</td><td><span class="kbd">CTRL</span></td></tr>
+  <tr><td>Allumer les phares</td><td><span class="kbd">H</span></td></tr>
+  <tr><td>Lever les mains</td><td><span class="kbd">²</span></td></tr>
+  <tr><td>Arrêter une animation</td><td><span class="kbd">X</span></td></tr>
+  <tr><td>Enlever l'HUD</td><td><span class="kbd">F5</span> → Préférences → Divers</td></tr>
+  <tr><td>Changer de place en voiture</td><td><span class="kbd">&</span> <span class="kbd">é</span> <span class="kbd">"</span> <span class="kbd">'</span></td></tr>
+  <tr><td>Option VIP Diamant</td><td><span class="kbd">K</span> kevlar / <span class="kbd">L</span> recharger</td></tr>
+</table>
+`};
+P["guide/report"]={t:"Faire un report en jeu",e:"🆘",c:["Guide OPS","Débuter en tant que nouveau joueur"],b:`
+<h2>Comment faire un report ?</h2>
+<ol>
+  <li>Appuyez sur <span class="kbd">T</span> pour ouvrir le chat.</li>
+  <li>Tapez <code>/report</code> suivi de votre demande.</li>
+  <li>Attendez qu'un staff prenne en charge votre report.</li>
+</ol>
+<div class="callout"><b>Patience</b><br>Vous n'êtes pas le seul joueur sur le serveur : selon les demandes, les reports peuvent prendre plus ou moins de temps. Merci de respecter des formules de politesse, sans quoi ils seront clôturés.</div>
+`};
+P["guide/capture"]={t:"Points de capture",e:"🏳️",c:["Guide OPS","Débuter en tant que nouveau joueur"],b:`
+<p>Cette section regroupe les informations essentielles sur les points de capture : zones disponibles, récompenses et règles de capture.</p>
+<h2>Démarrage de la capture</h2>
+<p>Dirigez-vous vers le point de capture et maintenez la touche <span class="kbd">E</span>. Cela lance automatiquement la progression.</p>
+<h2>Conditions</h2>
+<p>Il est impossible de capturer une zone si une autre capture est en cours. Attendez la fin de la capture en cours.</p>
+<h2>Récompenses</h2>
+<p>Les points rapportent entre 50 000 $ et 100 000 $ pour la personne qui capture. Certaines zones rapportent davantage : de 75 000 $ à 125 000 $.</p>
+<h2>Répartition des gains</h2>
+<p>Toutes les personnes présentes dans la zone au moment de la capture touchent 25 % du montant total. La personne qui capture touche 100 %.</p>
+<div class="callout"><b>Exemple</b><br>Si la zone rapporte 100 000 $, chaque joueur présent reçoit 25 000 $, et la personne qui capture reçoit 100 000 $.</div>
+<h2>Zones disponibles</h2>
+<div class="callout"><b>Zone Nord</b><br>Kilo V2 · Echo · et 22 autres secteurs — récompense de 150 000 $ à 250 000 $ par capture.</div>
+<p>Chaque secteur possède son terrain propre : forêt dense, villa isolée sur une île, avant-poste scientifique en bord de lac, complexe souterrain labyrinthique, usine, ou sanctuaire. Les approches diffèrent, l'objectif reste le même.</p>
+<div class="callout"><b>Zone Outre-mer</b><br>Événement Cayo Perico — points Aéroport, Port et Villa.</div>
+`};
+P["guide/safes"]={t:"Zones Safes",e:"🔐",c:["Guide OPS","Débuter en tant que nouveau joueur"],b:`
+<p>Les zones safe sont des lieux précis où toute utilisation d'armes est proscrite et où les propos ou attitudes hostiles ne sont pas tolérés.</p>
+<ul>
+  <li>Interdit d'enlever un joueur, de réaliser un braquage, de provoquer une bagarre ou toute action illégale.</li>
+  <li>Interdit d'y entrer volontairement pour fuir une poursuite.</li>
+  <li>Les zones safe ne doivent jamais servir à interrompre ou contourner une scène en cours.</li>
+</ul>
+<div class="callout"><b>Zones considérées safe</b><br>La zone fortifiée, la zone de contrebande. À savoir que les bases et avant-postes sont des zones safe contrôlées.</div>
+`};
+P["guide/pillard"]={t:"Pilliard",e:"🏴‍☠️",c:["Guide OPS","Débuter en tant que nouveau joueur"],b:`
+<h2>Histoire des Pillards</h2>
+<p class="muted">Les rapaces de la bataille.</p>
+<p>Nés dans les plaines poussiéreuses du sud, les Pillards ne sont pas qu'une simple bande de trafiquants : ce sont des marchands de mort au style flamboyant. Inspirés des cartels mexicains, ils ont transformé la contrebande d'armes en un véritable empire parallèle.</p>
+<h2>Origines</h2>
+<p>Au départ, ce n'était qu'un petit clan de contrebandiers familiaux qui passaient des caisses d'armes usées par les frontières oubliées. Avec le temps, la famille s'est enrichie, a pris du pouvoir et a commencé à imposer sa marque : une esthétique agressive, tatouages de crânes, chemises colorées tachées de sang, et une réputation d'hommes qu'il vaut mieux payer que défier.</p>
+<h2>Philosophie</h2>
+<p>Leur credo est simple : « Les balles se vendent mieux que la paix. » Les Pillards se considèrent comme des commerçants avant d'être des criminels. Chaque fusil est une monnaie, chaque grenade un argument, chaque cargaison un pacte scellé par la poudre.</p>
+<h2>Activités</h2>
+<ul>
+  <li>Trafic d'armes : importation, revente et personnalisation de tout type d'arsenal.</li>
+  <li>Racket et intimidation : un deal non payé se règle toujours dans le sang.</li>
+  <li>Alliances temporaires : ils ne jurent fidélité à personne.</li>
+</ul>
+<h2>Réputation</h2>
+<p>Dans les rues, on murmure leur nom avec respect et crainte. Chaque balle vendue est une graine de chaos qu'ils sèment, et ils adorent regarder le fruit de leur travail éclore dans la violence.</p>
+<div class="callout"><b>À consulter</b><br><a href="#guide/catalogue">Catalogue Pillard</a> et les trois lieux de vente.</div>
+`};
+P["guide/catalogue"]={t:"Catalogue Pillard",e:"📜",c:["Guide OPS","Débuter","Pilliard"],b:`
+<h2>Pistolets</h2>
+<table>
+  <tr><td>K226</td><td>5 000 $</td></tr>
+  <tr><td>Pistolet lourd</td><td>7 000 $</td></tr>
+  <tr><td>Pistolet de combat</td><td>4 000 $</td></tr>
+  <tr><td>Pistolet de détresse</td><td>500 000 $</td></tr>
+</table>
+<p class="muted">Aucun fusil à pompe ne peut être vendu par les Pillards.</p>
+<h2>Mitraillettes</h2>
+<table>
+  <tr><td>Uzi</td><td>7 000 000 $</td></tr>
+  <tr><td>SMG d'assaut</td><td>15 000 000 $</td></tr>
+</table>
+<h2>Fusils d'assaut</h2>
+<table>
+  <tr><td>Fusil lourd</td><td>1 000 000 $</td></tr>
+  <tr><td>Fusil Bullpup MK2</td><td>1 100 000 $</td></tr>
+  <tr><td>T4</td><td>10 000 $</td></tr>
+  <tr><td>TK-416</td><td>200 000 $</td></tr>
+  <tr><td>TK-47</td><td>100 000 $</td></tr>
+  <tr><td>TK-105</td><td>100 000 $</td></tr>
+  <tr><td>TK-74U</td><td>100 000 $</td></tr>
+  <tr><td>TIMAS</td><td>100 000 $</td></tr>
+</table>
+<h2>Mitrailleuses et snipers</h2>
+<table>
+  <tr><td>PKM</td><td>150 000 $</td></tr>
+  <tr><td>T249</td><td>150 000 $</td></tr>
+  <tr><td>Gragunov</td><td>125 000 $</td></tr>
+  <tr><td>T110-SASS</td><td>150 000 $</td></tr>
+  <tr><td>Sniper lourd MK2</td><td>10 000 000 $</td></tr>
+</table>
+<h2>Lanceurs et explosifs</h2>
+<table>
+  <tr><td>HT4</td><td>2 000 000 $</td></tr>
+  <tr><td>Javelin</td><td>40 000 000 $</td></tr>
+  <tr><td>Grenade Semtex</td><td>10 000 $</td></tr>
+  <tr><td>Grenade gaz BZ</td><td>50 000 $</td></tr>
+  <tr><td>Grenade fumigène</td><td>50 000 $</td></tr>
+  <tr><td>Flashbang</td><td>4 000 000 $</td></tr>
+  <tr><td>Flare</td><td>500 000 $</td></tr>
+</table>
+<h2>Divers</h2>
+<table>
+  <tr><td>Médikit</td><td>15 000 $</td></tr>
+  <tr><td>Bandage</td><td>5 000 $</td></tr>
+  <tr><td>Kevlar</td><td>5 000 $</td></tr>
+  <tr><td>Kit de réparation</td><td>15 000 $</td></tr>
+  <tr><td>Chargeur</td><td>250 $</td></tr>
+  <tr><td>Eau</td><td>400 $</td></tr>
+  <tr><td>Burger</td><td>2 000 $</td></tr>
+  <tr><td>Ration de combat</td><td>100 000 $</td></tr>
+  <tr><td>Changement de nom</td><td>5 000 000 $</td></tr>
+  <tr><td>Drone</td><td>4 000 000 $</td></tr>
+  <tr><td>Seringue régénératrice</td><td>700 000 $</td></tr>
+  <tr><td>Seringue d'oxygène</td><td>550 000 $</td></tr>
+</table>
+<h2>Parachutes V2</h2>
+<p>Bleu, rouge ou noir — 200 000 $ l'unité. Stockage de 5 parachutes sur soi.</p>
+<h2>Caisses SP</h2>
+<p>SP1 : 10 000 000 $ l'unité, limité à 4 exemplaires par vente. SP2 : 50 000 000 $ l'unité, limité à 2 exemplaires par vente.</p>
+<h2>Accessoires d'armes</h2>
+<table>
+  <tr><td>Lunette / large / holographique</td><td>400 000 $</td></tr>
+  <tr><td>Poignée</td><td>400 000 $</td></tr>
+  <tr><td>Silencieux / silencieux de sniper</td><td>500 000 $</td></tr>
+  <tr><td>Chargeur étendu</td><td>3 000 000 $</td></tr>
+  <tr><td>Chargeur tambour</td><td>6 000 000 $</td></tr>
+  <tr><td>Finition Deluxe</td><td>9 000 000 $</td></tr>
+</table>
+`};
+P["guide/vente-1"]={t:"Lieu de vente #1",e:"📜",c:["Guide OPS","Débuter","Pilliard"],b:`<div class="empty-note">Emplacement réservé — visuel du lieu de vente à venir.</div>`};
+P["guide/vente-2"]={t:"Lieu de vente #2",e:"📜",c:["Guide OPS","Débuter","Pilliard"],b:`<div class="empty-note">Emplacement réservé — visuel du lieu de vente à venir.</div>`};
+P["guide/vente-3"]={t:"Lieu de vente #3",e:"📜",c:["Guide OPS","Débuter","Pilliard"],b:`<div class="empty-note">Emplacement réservé — visuel du lieu de vente à venir.</div>`};
+P["guide/boutique"]={t:"Boutique",e:"💗",c:["Guide OPS"],b:`
+<p>Tout ce qui concerne la boutique : achat de Pulsions, statuts VIP, historique, remboursements et incidents de livraison.</p>
+<ul>
+  <li><a href="#guide/pulsions">Comment acheter des Pulsions ?</a></li>
+  <li><a href="#guide/vip">Infos VIP</a></li>
+  <li><a href="#guide/historique">Historique d'achat</a></li>
+  <li><a href="#guide/remboursement">Remboursement</a></li>
+  <li><a href="#guide/vip-non-recu">VIP non reçu</a></li>
+  <li><a href="#guide/pulsions-non-recu">Pulsions non reçu</a></li>
+</ul>
+`};
+P["guide/pulsions"]={t:"Comment acheter des Pulsions ?",e:"🛒",c:["Guide OPS","Boutique"],b:`
+<ol>
+  <li>Ouvrez la boutique et cliquez sur <strong>Pulsions</strong>.</li>
+  <li>Choisissez un montant, puis cliquez sur <strong>Ajouter au panier</strong>.</li>
+  <li>Un pop-up apparaît : cliquez sur <strong>Login</strong>.</li>
+  <li>Suivez les étapes Tebex pour procéder au paiement.</li>
+</ol>
+<div class="callout"><b>Délai</b><br>Un délai maximum de 15 minutes s'applique pour recevoir les Pulsions en jeu. En cas de non réception, ouvrez un ticket Discord avec la facture reçue par mail et une photo de votre code boutique.</div>
+`};
+P["guide/vip"]={t:"Infos VIP",e:"💎",c:["Guide OPS","Boutique"],b:`
+<p>Le lien de la boutique redirige directement vers les différents VIP et leurs fonctionnalités disponibles, selon chacun.</p>
+<p>Les VIP sont également achetables directement en jeu.</p>
+<div class="callout"><b>Rappel</b><br>Posséder un statut VIP ne confère aucune immunité. Les contributeurs sont soumis aux mêmes règles et aux mêmes sanctions que l'ensemble des joueurs.</div>
+`};
+P["guide/historique"]={t:"Historique d'achat",e:"📋",c:["Guide OPS","Boutique"],b:`
+<p>Afin de consulter votre historique d'achat, rendez-vous sur votre Tebex History.</p>
+<ol>
+  <li>Saisissez le mail utilisé lors du paiement.</li>
+  <li>Vous recevrez un mail à cette même adresse.</li>
+  <li>Accédez à votre historique de paiement.</li>
+</ol>
+<p>Vous pouvez également annuler votre abonnement VIP depuis la catégorie Abonnement de cet historique.</p>
+`};
+P["guide/remboursement"]={t:"Remboursement",e:"💸",c:["Guide OPS","Boutique"],b:`
+<div class="callout red"><b>Aucun remboursement</b><br>Les cas suivants ne donnent droit à aucun remboursement.</div>
+<h2>Achats en boutique</h2>
+<p>Les achats en boutique ne sont pas remboursables. En effectuant un paiement, vous renoncez à tout droit de rétractation.</p>
+<h2>Sanction permanente</h2>
+<p>Si vous ne respectez pas le règlement, vous risquez un ban ou jail permanent, sans remboursement possible.</p>
+<h2>Déconnexion et crashs</h2>
+<p>Aucun remboursement pour les pertes d'armes, sauf en cas de crash côté client FiveM ou de crash serveur — des preuves sont alors nécessaires.</p>
+<h2>Erreur de virement</h2>
+<p>Soyez vigilant lors des transferts via la Banque IG quant à la personne destinataire.</p>
+<h2>Terms of service</h2>
+<p>Les biens proposés sont des contenus numériques virtuels, non revendables et non échangeables contre de l'argent réel ou de la monnaie en jeu. Les contenus étant fournis immédiatement après paiement, aucun remboursement n'est accordé après livraison, conformément à l'article L221-28 du Code de la consommation.</p>
+<h2>Perte de licence</h2>
+<p>Aucun remboursement : vous êtes responsable de vos comptes Rockstar. Un transfert payant existe toutefois sur la boutique.</p>
+<h2>Débit Tebex sans mail</h2>
+<p>Si le paiement n'est pas passé, Tebex vous rembourse rapidement. Sans mail, nos équipes ne peuvent rien faire.</p>
+<h2>Litige Tebex</h2>
+<p>En cas de litige de votre part, vous êtes banni du serveur sans unban possible jusqu'à résolution, et aucun remboursement n'est effectué.</p>
+<h2>Armes permanentes</h2>
+<p>Le don d'arme permanente n'est pas possible. L'échange d'armes permanentes est interdit. Si la personne concernée est bannie définitivement, aucun remboursement n'est effectué.</p>
+<div class="callout red"><b>Sanction</b><br>Tout manquement entraîne un bannissement permanent sans préavis ainsi que la dissolution définitive du compte.</div>
+<h2>Échange de licence / double licence</h2>
+<p>Il est interdit d'échanger sa licence contre une autre, ou de jouer sur la licence d'une autre personne. Tout échange ou double se verra sanctionner d'un clear boutique d'une des deux licences.</p>
+`};
+P["guide/vip-non-recu"]={t:"VIP non reçu",e:"💎",c:["Guide OPS","Boutique"],b:`
+<p>Si vous n'avez pas reçu votre VIP en jeu, prenez en photo votre mail Tebex avec l'ID de transaction et envoyez-le dans un ticket Discord, catégorie boutique.</p>
+<div class="callout red"><b>Sans mail Tebex</b><br>Aucun remboursement ne sera possible. Aucun remboursement en argent réel n'est réalisé : seuls les remboursements en jeu existent.</div>
+`};
+P["guide/pulsions-non-recu"]={t:"Pulsions non reçu",e:"💲",c:["Guide OPS","Boutique"],b:`
+<p>Si vous n'avez pas reçu vos tokens en jeu, prenez en photo votre mail Tebex et l'ID de transaction, puis envoyez-les dans un ticket Discord, catégorie boutique.</p>
+<div class="callout red"><b>Sans mail Tebex</b><br>Aucun remboursement ne sera possible. Aucun remboursement en argent réel n'est réalisé : seuls les remboursements en jeu existent.</div>
+`};
+P["guide/bugs"]={t:"Résolution de bugs",e:"🆘",c:["Guide OPS"],b:`
+<p>Les procédures de dépannage courantes.</p>
+<ul>
+  <li><a href="#guide/fichiers-gta">Vérifier ses fichiers GTA</a></li>
+  <li><a href="#guide/cache">Vider son cache FiveM</a></li>
+  <li><a href="#guide/vocal">Problème de chat vocal</a></li>
+  <li><a href="#guide/fps">Problème de FPS / Map</a></li>
+</ul>
+`};
+P["guide/fichiers-gta"]={t:"Vérifier ses fichiers GTA",e:"⚙️",c:["Guide OPS","Résolution de bugs"],b:`
+<p>Pour certaines personnes, il manque des fichiers. Le souci vient du launcher Rockstar Games : mettez à jour GTA 5 et faites vérifier les fichiers du jeu de base pour restaurer ceux qui manquent.</p>
+<h2>Comment faire ?</h2>
+<ol>
+  <li>Ouvrez votre launcher Rockstar Games.</li>
+  <li>Cliquez sur <strong>Paramètres</strong>.</li>
+  <li>Sélectionnez Grand Theft Auto V, puis vérifiez l'intégrité.</li>
+  <li>Relancez FiveM : le problème devrait être résolu.</li>
+</ol>
+<p>Si le problème persiste, contactez Rockstar Games ou notre support Discord.</p>
+`};
+P["guide/cache"]={t:"Vider son cache FiveM",e:"⚙️",c:["Guide OPS","Résolution de bugs"],b:`<div class="empty-note">Emplacement réservé — procédure détaillée à venir.</div>`};
+P["guide/vocal"]={t:"Problème de chat vocal",e:"🔊",c:["Guide OPS","Résolution de bugs"],b:`
+<p>En cas de problème de chat vocal, faites <code>/vsync</code> dans le chat.</p>
+<div class="callout"><b>Procédure</b><br>Attendez 3 minutes. Si <strong>[Normal]</strong> n'apparaît pas au bout de 3 minutes, déconnectez-vous et reconnectez-vous deux fois.</div>
+`};
+P["guide/fps"]={t:"Problème de FPS/Map",e:"🦕",c:["Guide OPS","Résolution de bugs"],b:`
+<p>Certaines configurations modestes rencontrent des problèmes de stabilité des FPS au-delà de 200 joueurs. Voici quelques réglages à considérer.</p>
+<ul>
+  <li>Mettez vos FXAA, MSAA et NVIDIA TXAA au plus bas, voire désactivés.</li>
+  <li>Testez la synchronisation verticale dans les deux sens.</li>
+  <li>Votre Extended Texture Budget est crucial : placez-le à la moitié, ou au quart puis ajustez progressivement.</li>
+  <li>Réglages des reflets MSAA au plus bas, voire désactivés.</li>
+  <li>Évitez les packs graphiques de sources douteuses, même qualifiés d'« opti ».</li>
+</ul>
+<div class="callout"><b>Configuration minimale</b><br>GTA V demande au minimum une GTX 1650 ou 1050 Ti, 8 Go de RAM et un i5 ou Ryzen 5.</div>
+`};
+const FLAT=[];
+NAV.forEach(g=>g.items.forEach(i=>{FLAT.push(i);(i.kids||[]).forEach(k=>FLAT.push(k))}));
+function renderSide(active){
+  let h='';
+  NAV.forEach(g=>{
+    h+='<details class="grp" open><summary>'+g.t+'</summary>';
+    g.items.forEach(i=>{
+      if(i.kids){h+=link(i,active);h+='<div class="sub">';i.kids.forEach(k=>h+=link(k,active));h+='</div>';}
+      else{h+=link(i,active);}
+    });
+    h+='</details>';
+  });
+  h+='<div class="sidefoot">OPS · Wiki v3<br>Mis à jour 30/12/2026</div>';
+  document.getElementById('side').innerHTML=h;
+}
+function link(i,active){return '<a class="navlink'+(i.r===active?' on':'')+'" href="#'+i.r+'"><span class="ic">'+i.i+'</span><span>'+i.t+'</span></a>';}
+function render(){
+  const r=decodeURIComponent(location.hash.slice(1));
+  const pg=P[r]||P[""];
+  const idx=FLAT.findIndex(x=>x.r===r);
+  const prev=idx>0?FLAT[idx-1]:null;
+  const next=idx>-1&&idx<FLAT.length-1?FLAT[idx+1]:null;
+  let crumb='<a href="#">Wiki</a>';
+  (pg.c||[]).forEach(c=>crumb+='<span class="sep">/</span>'+c);
+  let pager='<div class="pager">';
+  pager+= prev? '<a href="#'+prev.r+'"><span>Précédent</span><b>'+prev.i+' '+prev.t+'</b></a>' : '<span class="ph"></span>';
+  pager+= next? '<a class="nx" href="#'+next.r+'"><span>Suivant</span><b>'+next.t+' '+next.i+'</b></a>' : '<span class="ph"></span>';
+  pager+='</div>';
+  document.getElementById('main').innerHTML='<div class="crumb">'+crumb+'</div><h1><span class="em">'+pg.e+'</span>'+pg.t+'</h1><div class="rule"></div>'+pg.b+pager+'<div class="meta">Dernière mise à jour · 30/12/2026</div>';
+  renderSide(r);
+  window.scrollTo({top:0,behavior:'instant'});
+  document.getElementById('sres').classList.remove('show');
+  document.getElementById('q').value='';
+}
+function search(v){
+  const box=document.getElementById('sres');
+  const q=v.trim().toLowerCase();
+  if(!q){box.classList.remove('show');return}
+  const hits=FLAT.filter(i=>i.t.toLowerCase().includes(q)).slice(0,8);
+  box.innerHTML=hits.length?hits.map(i=>'<a href="#'+i.r+'">'+i.i+' '+i.t+'</a>').join(''):'<div class="empty">Aucun résultat</div>';
+  box.classList.add('show');
+}
+window.addEventListener('hashchange',render);
+render();
+<\/script>
+</body>
+</html>
